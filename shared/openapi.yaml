@@ -1,0 +1,799 @@
+openapi: 3.1.0
+info:
+  title: 教具选型比价系统 API 契约
+  version: 1.0.0
+  description: |
+    中小学/培训机构教具采购比价系统的接口契约。前端请求层依据本文件生成 TypeScript 类型。
+    所有 /api 下接口需要 Authorization: Bearer <accessToken>；令牌过期返回 401 code=TOKEN_EXPIRED，
+    客户端需排队执行 /auth/refresh 后按原顺序重放。
+servers:
+  - url: http://localhost:4000
+tags:
+  - name: auth
+  - name: meta
+  - name: aids
+  - name: orders
+  - name: demo
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      properties:
+        code: { type: string }
+        message: { type: string }
+        itemIds:
+          type: array
+          items: { type: integer }
+      required: [code, message]
+    LoginRequest:
+      type: object
+      properties:
+        username: { type: string }
+        password: { type: string }
+      required: [username, password]
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        username: { type: string }
+        displayName: { type: string }
+        role: { type: string, enum: [buyer, approver] }
+      required: [id, username, displayName, role]
+    TokenBundle:
+      type: object
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        expiresIn: { type: integer }
+        user: { $ref: '#/components/schemas/User' }
+      required: [accessToken, refreshToken, expiresIn, user]
+    RefreshRequest:
+      type: object
+      properties:
+        refreshToken: { type: string }
+      required: [refreshToken]
+    Subject:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        sort: { type: integer }
+      required: [id, name, sort]
+    Grade:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        stage: { type: string, enum: [小学, 初中, 高中] }
+        sort: { type: integer }
+      required: [id, name, stage, sort]
+    ClassSize:
+      type: object
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+        min: { type: integer }
+        max: { type: integer }
+        sort: { type: integer }
+      required: [id, code, name, min, max, sort]
+    Supplier:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        contact: { type: string }
+        phone: { type: string }
+      required: [id, name, contact, phone]
+    MetaResponse:
+      type: object
+      properties:
+        overBudgetRatio: { type: number }
+        subjects:
+          type: array
+          items: { $ref: '#/components/schemas/Subject' }
+        grades:
+          type: array
+          items: { $ref: '#/components/schemas/Grade' }
+        classSizes:
+          type: array
+          items: { $ref: '#/components/schemas/ClassSize' }
+        suppliers:
+          type: array
+          items: { $ref: '#/components/schemas/Supplier' }
+      required: [overBudgetRatio, subjects, grades, classSizes, suppliers]
+    Quote:
+      type: object
+      properties:
+        id: { type: integer }
+        aid_id: { type: integer }
+        supplier_id: { type: integer }
+        unit_price: { type: number }
+        lead_days: { type: integer }
+        warranty_years: { type: integer }
+        supplier_name: { type: string }
+        supplier_contact: { type: string }
+        supplier_phone: { type: string }
+      required: [id, aid_id, supplier_id, unit_price, lead_days, warranty_years, supplier_name, supplier_contact, supplier_phone]
+    Aid:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        subject_id: { type: integer }
+        grade_id: { type: integer }
+        class_size_id: { type: integer }
+        spec: { type: string }
+        unit: { type: string }
+        budget_price: { type: number }
+        active: { type: integer }
+        updated_at: { type: integer }
+        subject_name: { type: string }
+        grade_name: { type: string }
+        class_size_name: { type: string }
+      required: [id, name, subject_id, grade_id, class_size_id, spec, unit, budget_price, subject_name, grade_name, class_size_name]
+    AidDetail:
+      allOf:
+        - $ref: '#/components/schemas/Aid'
+        - type: object
+          properties:
+            quotes:
+              type: array
+              items: { $ref: '#/components/schemas/Quote' }
+          required: [quotes]
+    AidListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/Aid' }
+        total: { type: integer }
+      required: [items, total]
+    OrderItem:
+      type: object
+      properties:
+        id: { type: integer }
+        order_id: { type: integer }
+        aid_id: { type: integer }
+        supplier_id: { type: integer }
+        unit_price: { type: number }
+        budget_price: { type: number }
+        quantity: { type: integer }
+        note: { type: string }
+        price_diff_reason: { type: string }
+        aid_name: { type: string }
+        aid_spec: { type: string }
+        unit: { type: string }
+        supplier_name: { type: string }
+        supplier_contact: { type: string }
+        supplier_phone: { type: string }
+        overBudget: { type: boolean }
+        budgetRatio: { type: number }
+        quotes:
+          type: array
+          items: { $ref: '#/components/schemas/Quote' }
+      required: [id, aid_id, supplier_id, unit_price, budget_price, quantity, note,
+        price_diff_reason, aid_name, supplier_name, overBudget, budgetRatio, quotes]
+    OrderStatus:
+      type: string
+      enum: [draft, pending, approved, rejected]
+    OrderDetail:
+      type: object
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        title: { type: string }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        currentVersion: { type: integer }
+        rejectReason: { type: string }
+        subjectId: { type: integer }
+        subject: { type: string }
+        gradeId: { type: integer }
+        grade: { type: string }
+        classSizeId: { type: integer }
+        classSize: { type: string }
+        createdBy: { type: string }
+        createdAt: { type: integer }
+        updatedAt: { type: integer }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/OrderItem' }
+        totalAmount: { type: number }
+        budgetAmount: { type: number }
+        overBudgetCount: { type: integer }
+      required: [id, code, title, status, currentVersion, items, totalAmount, budgetAmount, overBudgetCount]
+    OrderSummary:
+      type: object
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        title: { type: string }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        currentVersion: { type: integer }
+        rejectReason: { type: string }
+        createdAt: { type: integer }
+        updatedAt: { type: integer }
+      required: [id, code, title, status, currentVersion, createdAt, updatedAt]
+    OrderListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/OrderSummary' }
+        total: { type: integer }
+      required: [items, total]
+    CreateOrderRequest:
+      type: object
+      properties:
+        title: { type: string }
+        subjectId: { type: integer }
+        gradeId: { type: integer }
+        classSizeId: { type: integer }
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              aidId: { type: integer }
+              quoteId: { type: integer }
+              quantity: { type: integer }
+              note: { type: string }
+              priceDiffReason: { type: string }
+            required: [aidId, quoteId, quantity]
+      required: [title, subjectId, gradeId, classSizeId, items]
+    UpdateItemRequest:
+      type: object
+      description: 仅 draft/rejected 状态可修改；已提交/已批版本快照不受影响
+      properties:
+        supplierId: { type: integer }
+        quantity: { type: integer }
+        note: { type: string }
+        priceDiffReason: { type: string }
+    ApproveRequest:
+      type: object
+      description: key 为 order_item.id；超预算 8% 的项必须提供非空说明，否则 422
+      properties:
+        explanations:
+          type: object
+          additionalProperties: { type: string }
+      required: [explanations]
+    RejectRequest:
+      type: object
+      properties:
+        reason: { type: string }
+      required: [reason]
+    VersionSummary:
+      type: object
+      properties:
+        id: { type: integer }
+        version: { type: integer }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        base_version: { type: integer }
+        note: { type: string }
+        created_at: { type: integer }
+        creator_name: { type: string }
+    VersionListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/VersionSummary' }
+    VersionDetail:
+      type: object
+      properties:
+        id: { type: integer }
+        order_id: { type: integer }
+        version: { type: integer }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        base_version: { type: integer }
+        note: { type: string }
+        created_at: { type: integer }
+        snapshot: { type: object }
+    AuditRow:
+      type: object
+      properties:
+        id: { type: integer }
+        version: { type: integer }
+        step: { type: string }
+        action: { type: string }
+        field: { type: string }
+        old_value: { type: string }
+        new_value: { type: string }
+        actor_name: { type: string }
+        actor_id: { type: integer }
+        created_at: { type: integer }
+    AuditResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/AuditRow' }
+    DiffField:
+      type: object
+      properties:
+        field: { type: string, enum: [supplier, unitPrice, quantity, note, priceDiffReason] }
+        old: {}
+        next: {}
+    DiffEntry:
+      type: object
+      properties:
+        itemId: { type: integer }
+        aidName: { type: string }
+        kind: { type: string, enum: [added, removed, modified] }
+        fields:
+          type: array
+          items: { $ref: '#/components/schemas/DiffField' }
+    DiffResponse:
+      type: object
+      properties:
+        baseVersion: { type: integer }
+        diffs:
+          type: array
+          items: { $ref: '#/components/schemas/DiffEntry' }
+    StatsOverview:
+      type: object
+      properties:
+        orderCount: { type: integer }
+        byStatus:
+          type: object
+          additionalProperties: { type: integer }
+        totalAmount: { type: number }
+        overBudgetItems: { type: integer }
+        supplierCount: { type: integer }
+        aidCount: { type: integer }
+    DemoConfig:
+      type: object
+      properties:
+        latencyMs:
+          type: object
+          additionalProperties: { type: number }
+        accessTokenTtlSec: { type: integer }
+        refreshTokenTtlSec: { type: integer }
+        overBudgetRatio: { type: number }
+        jitterMs: { type: number }
+        masterEpoch: { type: integer }
+
+  responses:
+    Unauthorized:
+      description: 登录态过期，客户端必须刷新令牌后重放
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+          examples:
+            tokenExpired:
+              value: { code: TOKEN_EXPIRED, message: 登录态已过期，请刷新令牌 }
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenBundle' }
+        '401':
+          description: 账号密码错误
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      security: []
+      description: 刷新令牌；刷新令牌一次性旋转，旧令牌再次使用返回 401
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefreshRequest' }
+      responses:
+        '200':
+          description: 新令牌束
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TokenBundle' }
+        '401':
+          description: 刷新令牌失效，需要重新登录
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /auth/logout:
+    post:
+      tags: [auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RefreshRequest' }
+      responses:
+        '200':
+          description: 退出成功，该用户所有已签发 access token 立即失效
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+  /api/meta:
+    get:
+      tags: [meta]
+      description: 学科/年级/班额/供应商等基础数据；响应头 X-Cache-Version 用于缓存失效
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-Cache-Version:
+              schema: { type: integer }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MetaResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/aids:
+    get:
+      tags: [aids]
+      parameters:
+        - { name: subjectId, in: query, schema: { type: integer } }
+        - { name: gradeId, in: query, schema: { type: integer } }
+        - { name: classSizeId, in: query, schema: { type: integer } }
+        - { name: q, in: query, schema: { type: string } }
+      responses:
+        '200':
+          description: OK
+          headers:
+            X-Cache-Version:
+              schema: { type: integer }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AidListResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [aids]
+      responses:
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/aids/{id}:
+    get:
+      tags: [aids]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AidDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404':
+          description: 不存在
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    put:
+      tags: [aids]
+      description: 维护教具基础数据，成功后 X-Cache-Version 递增
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                spec: { type: string }
+                budgetPrice: { type: number }
+      responses:
+        '200':
+          description: 更新后的详情
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AidDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/quotes/{id}:
+    put:
+      tags: [aids]
+      description: 维护供应商报价，成功后 X-Cache-Version 递增
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                unitPrice: { type: number }
+                leadDays: { type: integer }
+                warrantyYears: { type: integer }
+      responses:
+        '200': { description: OK }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/stats/overview:
+    get:
+      tags: [orders]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StatsOverview' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/orders:
+    get:
+      tags: [orders]
+      parameters:
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/OrderStatus' } }
+        - { name: mine, in: query, schema: { type: string, enum: ['0', '1'] } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderListResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateOrderRequest' }
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403':
+          description: 角色越权
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /api/orders/{id}:
+    get:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404':
+          description: 不存在
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /api/orders/{id}/items:
+    post:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                aidId: { type: integer }
+                quoteId: { type: integer }
+                quantity: { type: integer }
+              required: [aidId, quoteId, quantity]
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+        '409':
+          description: 单据状态不允许编辑
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /api/orders/{id}/items/{itemId}:
+    put:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: itemId, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateItemRequest' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409':
+          description: 已提交/已批版本冻结，不可编辑
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    delete:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: itemId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+  /api/orders/{id}/submit:
+    post:
+      tags: [orders]
+      description: 提交生成新的不可变版本快照；驳回后修改再提交不会覆盖历史版本
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+        '409':
+          description: 状态不允许提交
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /api/orders/{id}/approve:
+    post:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ApproveRequest' }
+      responses:
+        '200':
+          description: 审批通过
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+        '422':
+          description: 存在超预算 8% 但未填说明的项
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: 状态不允许审批
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /api/orders/{id}/reject:
+    post:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RejectRequest' }
+      responses:
+        '200':
+          description: 驳回成功
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderDetail' }
+        '409':
+          description: 状态不允许驳回
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /api/orders/{id}/versions:
+    get:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VersionListResponse' }
+  /api/orders/{id}/versions/{version}:
+    get:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+        - { name: version, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VersionDetail' }
+  /api/orders/{id}/audit:
+    get:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuditResponse' }
+  /api/orders/{id}/diff:
+    get:
+      tags: [orders]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DiffResponse' }
+  /api/demo/config:
+    get:
+      tags: [demo]
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DemoConfig' }
+    put:
+      tags: [demo]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DemoConfig' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DemoConfig' }
+  /api/demo/expire-token:
+    post:
+      tags: [demo]
+      description: 令当前用户已签发 access token 立即失效，用于演示 401 → 排队刷新 → 顺序重放
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok: { type: boolean }
+                  message: { type: string }
