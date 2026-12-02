@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>糖艺姿态工作室 · 糖玫瑰与翻糖人偶</title>
+<style>
+  :root{
+    --bg:#f6f1ea; --panel:#fffdf8; --panel2:#f0e7db; --line:#e0d4c4;
+    --ink:#3d2f26; --ink2:#7a6a5c; --accent:#b04a5b; --accent2:#d98a98;
+    --gold:#c79a3f; --ok:#5c8a5a; --warn:#c47a23; --bad:#c0392b;
+    --rose-inner:#e8a3b3; --rose-outer:#d97c92; --rose-core:#c95c75;
+    --doll:#8d6e5e; --shadow:0 1px 3px rgba(80,55,40,.12),0 4px 14px rgba(80,55,40,.08);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#211c18; --panel:#2b251f; --panel2:#352d26; --line:#463c33;
+      --ink:#efe6da; --ink2:#b3a393; --accent:#e08194; --accent2:#a85568;
+      --gold:#d9b263; --ok:#8fbf8c; --warn:#e0a456; --bad:#e87467;
+      --rose-inner:#c9788d; --rose-outer:#b85f77; --rose-core:#a94b62;
+      --doll:#c8a895; --shadow:0 1px 3px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:13px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
+           max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  }
+  #app{height:100%; display:flex; flex-direction:column; gap:8px}
+  header.topbar{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:8px 14px; box-shadow:var(--shadow);
+  }
+  .brand{font-size:16px; font-weight:700; letter-spacing:.5px}
+  .brand small{display:block; font-weight:400; font-size:11px; color:var(--ink2)}
+  .toolbar{display:flex; gap:6px; align-items:center; flex-wrap:wrap}
+  .spacer{flex:1}
+  button{
+    font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line);
+    border-radius:8px; padding:5px 10px; cursor:pointer;
+  }
+  button:hover{border-color:var(--accent2); color:var(--accent)}
+  button.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  button.primary:hover{filter:brightness(1.08); color:#fff}
+  button.toggled{background:var(--gold); border-color:var(--gold); color:#fff}
+  button:disabled{opacity:.45; cursor:not-allowed}
+  .chip{font-size:11px; padding:2px 8px; border-radius:99px; background:var(--panel2);
+        border:1px solid var(--line); color:var(--ink2)}
+  .chip.warn{color:var(--warn); border-color:var(--warn)}
+  .chip.bad{color:var(--bad); border-color:var(--bad)}
+  .chip.ok{color:var(--ok); border-color:var(--ok)}
+  .layout{flex:1; min-height:0; display:grid;
+    grid-template-columns:188px minmax(0,1fr) 250px; grid-template-rows:minmax(0,1fr) 236px;
+    gap:8px}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    box-shadow:var(--shadow); min-height:0; display:flex; flex-direction:column}
+  .panel h3{margin:0; padding:9px 12px 6px; font-size:12px; color:var(--ink2);
+    text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid var(--line)}
+  .panel .body{padding:8px 10px; overflow:auto; min-height:0; flex:1}
+  /* ---------- 对象树 ---------- */
+  .tree-group{margin-bottom:8px}
+  .tree-group>.gname{font-weight:700; font-size:12px; padding:4px 6px; color:var(--accent)}
+  .tree-item{
+    display:flex; align-items:center; gap:6px; padding:5px 8px; border-radius:8px;
+    cursor:pointer; border:1px solid transparent; font-size:12.5px;
+  }
+  .tree-item:hover{background:var(--panel2)}
+  .tree-item.sel{background:var(--panel2); border-color:var(--gold)}
+  .tree-item .dot{width:9px; height:9px; border-radius:50%; flex:none}
+  .tree-item .km{margin-left:auto; color:var(--gold); font-size:11px}
+  .tree-item .coll{margin-left:auto; color:var(--bad); font-weight:700}
+  /* ---------- 舞台 ---------- */
+  .stage{min-width:0}
+  .stage .stagebar{display:flex; gap:6px; align-items:center; padding:7px 10px;
+    border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .stage .canvas-wrap{flex:1; min-height:0; display:flex; gap:0; position:relative}
+  svg.stage-svg{flex:1; min-width:0; height:100%; display:block; touch-action:none; user-select:none}
+  .side-pane{width:250px; flex:none; border-left:1px solid var(--line); position:relative}
+  .side-pane .slabel{position:absolute; top:6px; left:10px; font-size:11px; color:var(--ink2); z-index:2}
+  .viewtab{border-radius:99px; padding:4px 14px}
+  .viewtab.toggled{background:var(--accent); border-color:var(--accent); color:#fff}
+  .petal{cursor:grab; transition:filter .12s}
+  .petal:active{cursor:grabbing}
+  .petal.sel{filter:drop-shadow(0 0 4px var(--gold))}
+  .joint-handle{cursor:grab}
+  .joint-handle:active{cursor:grabbing}
+  .bone{stroke:var(--doll); stroke-width:7; stroke-linecap:round; fill:none}
+  .bone.back{opacity:.55}
+  .joint{fill:var(--panel); stroke:var(--doll); stroke-width:2.5}
+  .joint.sel{stroke:var(--gold); stroke-width:3.5}
+  .ghost{opacity:.28; pointer-events:none}
+  .ghost text{display:none}
+  .warnmark{fill:var(--bad); stroke:#fff; stroke-width:1}
+  /* ---------- 检查器 ---------- */
+  .insp-name{font-size:15px; font-weight:700; margin-bottom:2px}
+  .insp-kind{color:var(--ink2); font-size:11.5px; margin-bottom:10px}
+  .row{margin-bottom:12px}
+  .row label{display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); margin-bottom:3px}
+  .row label b{color:var(--ink); font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%; accent-color:var(--accent)}
+  input[type=number]{
+    width:100%; padding:5px 8px; border:1px solid var(--line); border-radius:8px;
+    background:var(--bg); color:var(--ink); font:inherit;
+  }
+  .kv{display:flex; justify-content:space-between; font-size:12px; padding:3px 0;
+    border-bottom:1px dashed var(--line)}
+  .kv b{font-variant-numeric:tabular-nums}
+  .alert{border-radius:8px; padding:7px 9px; font-size:12px; margin-bottom:6px; line-height:1.4}
+  .alert.bad{background:color-mix(in srgb,var(--bad) 12%,transparent); border:1px solid var(--bad); color:var(--bad)}
+  .alert.warn{background:color-mix(in srgb,var(--warn) 14%,transparent); border:1px solid var(--warn); color:var(--warn)}
+  .alert.ok{background:color-mix(in srgb,var(--ok) 12%,transparent); border:1px solid var(--ok); color:var(--ok)}
+  /* ---------- 时间轴 ---------- */
+  .timeline{grid-column:1/-1}
+  .tl-head{display:flex; align-items:center; gap:8px; padding:7px 12px; border-bottom:1px solid var(--line); flex-wrap:wrap}
+  .tl-scroll{flex:1; min-height:0; overflow:auto; position:relative; padding-bottom:4px}
+  .tl-inner{position:relative; min-width:760px}
+  .ruler{position:sticky; top:0; height:22px; z-index:3;
+    background:var(--panel); border-bottom:1px solid var(--line)}
+  .ruler .tick{position:absolute; top:0; height:100%; border-left:1px solid var(--line);
+    font-size:10px; color:var(--ink2); padding-left:3px}
+  .ruler .tick.major{border-left-color:var(--ink2)}
+  .track{display:flex; height:26px; border-bottom:1px dashed var(--line); align-items:stretch}
+  .track .tname{width:150px; flex:none; position:sticky; left:0; z-index:2;
+    background:var(--panel); padding:4px 10px; font-size:11.5px; color:var(--ink2);
+    border-right:1px solid var(--line); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .track.sel .tname{color:var(--accent); font-weight:700}
+  .track .tlane{flex:1; position:relative; cursor:pointer}
+  .key{position:absolute; top:5px; width:11px; height:11px; transform:translateX(-5.5px) rotate(45deg);
+    background:var(--gold); border:1px solid #8f6d27; border-radius:2px; z-index:1; cursor:pointer}
+  .key.selkey{background:var(--accent); border-color:var(--accent)}
+  .playhead{position:absolute; top:0; bottom:0; width:2px; background:var(--accent); z-index:4; pointer-events:none}
+  .playhead::before{content:""; position:absolute; top:0; left:-5px; border-left:6px solid transparent;
+    border-right:6px solid transparent; border-top:8px solid var(--accent)}
+  /* ---------- 弹窗 ---------- */
+  .modal-mask{position:fixed; inset:0; background:rgba(40,28,20,.45); z-index:50;
+    display:flex; align-items:center; justify-content:center; padding:20px}
+  .modal{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    width:min(720px,94vw); max-height:86vh; display:flex; flex-direction:column; box-shadow:var(--shadow)}
+  .modal h2{margin:0; padding:14px 18px; border-bottom:1px solid var(--line); font-size:15px}
+  .modal .mbody{padding:14px 18px; overflow:auto}
+  .modal .mfoot{padding:10px 18px; border-top:1px solid var(--line); display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap}
+  .set-card{border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:8px;
+    display:flex; gap:10px; align-items:center; background:var(--bg)}
+  .set-card .meta{flex:1; min-width:0}
+  .set-card .meta b{display:block}
+  .set-card .meta span{font-size:11px; color:var(--ink2)}
+  table.angles{width:100%; border-collapse:collapse; font-size:11.5px}
+  table.angles th,table.angles td{border:1px solid var(--line); padding:3px 6px; text-align:center;
+    font-variant-numeric:tabular-nums}
+  table.angles th{background:var(--panel2); position:sticky; top:0}
+  table.angles td.name{text-align:left; white-space:nowrap}
+  textarea.json{width:100%; height:160px; font:11px ui-monospace,Consolas,monospace;
+    border:1px solid var(--line); border-radius:8px; padding:8px; background:var(--bg); color:var(--ink)}
+  .help{background:color-mix(in srgb,var(--gold) 12%,var(--panel)); border:1px solid var(--gold);
+    border-radius:10px; padding:8px 12px; font-size:12px; display:flex; gap:10px; align-items:flex-start}
+  .help button{flex:none}
+  .dry-banner{background:color-mix(in srgb,var(--accent) 14%,var(--panel)); border:1px solid var(--accent);
+    color:var(--accent); border-radius:8px; padding:5px 10px; font-size:12px; font-weight:700}
+  .small{font-size:11px; color:var(--ink2)}
+  .legend{display:flex; gap:10px; flex-wrap:wrap; font-size:11px; color:var(--ink2); padding:4px 10px}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:3px; vertical-align:-1px}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "solid-js": "https://cdn.jsdelivr.net/npm/solid-js@1.8.12/dist/solid.js",
+    "solid-js/web": "https://cdn.jsdelivr.net/npm/solid-js@1.8.12/web/dist/web.js",
+    "solid-js/html": "https://cdn.jsdelivr.net/npm/solid-js@1.8.12/html/dist/html.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script type="module">
+import { createSignal, createMemo, createEffect, onCleanup } from "solid-js";
+import html from "solid-js/html";
+import { render, spread } from "solid-js/web";
+
+// SVG 元素的 className 是只读的 SVGAnimatedString,solid spread 直接赋值会抛错;
+// 响应式 class 统一走 setAttribute
+function bindClass(el, getter){ createEffect(()=>el.setAttribute("class", getter())); }
+// solid spread 会把未知属性名当普通 attribute,函数值不被求值;
+// SVG 的 d/stroke/cx 等响应式属性统一在 effect 里显式 setAttribute
+function bindAttr(el, name, getter){ createEffect(()=>{
+  const v=getter();
+  if(v===null||v===undefined||v==="") el.removeAttribute(name);
+  else el.setAttribute(name, v);
+}); }
+function bindStyle(el, getter){ createEffect(()=>Object.assign(el.style, getter())); }
+
+/* ============================================================
+ * 1. 部件定义
+ * ==========================================================*/
+const LAST_FRAME = 60;
+
+// 玫瑰:花心 1 + 内层 5 + 外层 7,各自可单独转
+const ROSE_PARTS = [
+  { id:"core",   name:"花心",     kind:"rose", layer:"core",  az:0,   len:34, wid:26, base:8,  min:0,  max:60, def:6,  step:1 },
+  ...[0,72,144,216,288].map((az,i)=>({
+    id:`in${i}`, name:`内层花瓣 ${i+1}`, kind:"rose", layer:"inner", az,
+    len:78, wid:34, base:14, min:0, max:85, def:10+i*2, step:1
+  })),
+  ...[26,77,128,179,230,281,332].map((az,i)=>({
+    id:`out${i}`, name:`外层花瓣 ${i+1}`, kind:"rose", layer:"outer", az,
+    len:118, wid:46, base:18, min:0, max:92, def:16+i*1.5, step:1
+  }))
+];
+
+// 人偶:每条手臂 肩 / 肘 / 腕 三个转点(角度约定:正值=手臂向外抬起)
+const DOLL_PARTS = [];
+for (const side of ["R","L"]){
+  const sName = side==="R" ? "右臂" : "左臂";
+  DOLL_PARTS.push(
+    { id:`${side}_sho`, name:`${sName} · 肩`, kind:"doll", side, joint:"sho", min:-20, max:150, def: side==="R"?18:-10, step:1 },
+    { id:`${side}_elb`, name:`${sName} · 肘`, kind:"doll", side, joint:"elb", min:0,  max:155, def: side==="R"?42:30,  step:1 },
+    { id:`${side}_wri`, name:`${sName} · 腕`, kind:"doll", side, joint:"wri", min:-70, max:70, def:0, step:1 }
+  );
+}
+const ALL_PARTS = [...ROSE_PARTS, ...DOLL_PARTS];
+const PART = Object.fromEntries(ALL_PARTS.map(p=>[p.id,p]));
+const roseIds = ROSE_PARTS.map(p=>p.id);
+const dollIds = DOLL_PARTS.map(p=>p.id);
+
+/* ============================================================
+ * 2. 初始关键帧(含苞 -> 全开;左臂在 30/45 帧处故意抬太高,供练习收回)
+ * ==========================================================*/
+function seedKeys(){
+  const k = {};
+  const put=(f,id,v)=>{ (k[f] ??= {})[id]=v; };
+  put(0,"core",4);
+  put(48,"core",42);
+  ROSE_PARTS.filter(p=>p.layer==="inner").forEach((p,i)=>{ put(0,p.id,6+i); put(48,p.id,52+i*2); });
+  ROSE_PARTS.filter(p=>p.layer==="outer").forEach((p,i)=>{ put(0,p.id,8+i*2); put(48,p.id,70+i*1.6); });
+  // 右臂自然摆动
+  put(0,"R_sho",14); put(40,"R_sho",52);
+  put(0,"R_elb",40); put(40,"R_elb",78);
+  // 左臂:第 30 帧起抬过头(后续可在 37 帧附近把肘部收回来)
+  put(0,"L_sho",-6); put(30,"L_sho",128); put(45,"L_sho",96);
+  put(0,"L_elb",28); put(30,"L_elb",140); put(45,"L_elb",95);
+  return k;
+}
+
+/* ============================================================
+ * 3. 状态
+ * ==========================================================*/
+const [keys, setKeys] = createSignal(seedKeys());           // {frame: {partId: value}}
+const [frame, setFrame] = createSignal(0);
+const [selId, setSelId] = createSignal("out0");
+const [view, setView] = createSignal("rose");              // rose | doll
+const [playing, setPlaying] = createSignal(false);
+const [onion, setOnion] = createSignal(false);
+const [onionGap, setOnionGap] = createSignal(1);
+const [dry, setDry] = createSignal(false);
+const [modal, setModal] = createSignal(null);             // sets | export | import | null
+const [helpOpen, setHelpOpen] = createSignal(true);
+const [sets, setSets] = createSignal(loadSets());
+
+function loadSets(){
+  try{ return JSON.parse(localStorage.getItem("sugar-pose-sets-v1")||"[]"); }catch{ return []; }
+}
+function persistSets(list){
+  setSets(list);
+  try{ localStorage.setItem("sugar-pose-sets-v1", JSON.stringify(list)); }catch{}
+}
+
+/* ============================================================
+ * 4. 插值:任意帧的姿态 = 前后关键帧线性插值
+ * ==========================================================*/
+function sortedKeyFrames(){ return Object.keys(keys()).map(Number).sort((a,b)=>a-b); }
+function valueAt(id, f, src=keys()){
+  const p = PART[id];
+  const frames = Object.keys(src).map(Number).sort((a,b)=>a-b);
+  let prev=null, next=null;
+  for(const kf of frames){
+    if(src[kf][id]===undefined) continue;
+    if(kf<=f) prev=kf;
+    if(kf>=f && next===null) next=kf;
+  }
+  if(prev===null && next===null) return p.def;
+  if(prev===null) return src[next][id];
+  if(next===null || prev===next) return src[prev][id];
+  const t=(f-prev)/(next-prev);
+  return src[prev][id]+(src[next][id]-src[prev][id])*t;
+}
+const pose = createMemo(()=>{
+  const f=frame(); const out={};
+  for(const p of ALL_PARTS) out[p.id]=valueAt(p.id,f);
+  return out;
+});
+const prevPose = createMemo(()=>{
+  if(!onion()) return null;
+  const f=Math.max(0,frame()-onionGap());
+  const out={};
+  for(const p of ALL_PARTS) out[p.id]=valueAt(p.id,f);
+  return { frame:f, values:out };
+});
+// 定型(晾干):角度被固定,外层花瓣因自重略下垂,不可再拖
+function driedValue(p, v){
+  if(!dry()) return v;
+  if(p.layer==="outer") return v + (v>55?7:v>35?4:2);
+  if(p.layer==="inner") return v + (v>55?3:1);
+  return v;
+}
+const viewPose = createMemo(()=>{
+  const v=pose(); const out={};
+  for(const p of ALL_PARTS) out[p.id]=driedValue(p,v[p.id]);
+  return out;
+});
+
+/* ---------- 关键帧编辑 ---------- */
+function keyFramesOf(id){
+  const res=[];
+  for(const f of sortedKeyFrames()) if(keys()[f][id]!==undefined) res.push(f);
+  return res;
+}
+const nearestKey = createMemo(()=>{
+  const id=selId(), f=frame(); let best=null;
+  for(const kf of keyFramesOf(id)){
+    if(best===null || Math.abs(kf-f)<Math.abs(best-f)) best=kf;
+  }
+  return best;
+});
+function hasKeyAt(f,id){ return keys()[f]?.[id]!==undefined; }
+// 拖部件 / 拖滑杆:当前帧有关键帧就改,没有就自动插一个(前后帧因此跟着插值变化)
+function writeValue(id, value){
+  const p=PART[id];
+  value = Math.min(p.max, Math.max(p.min, Math.round(value)));
+  const f=frame();
+  setKeys(prev=>{
+    const next=JSON.parse(JSON.stringify(prev));
+    (next[f] ??= {})[id]=value;
+    return next;
+  });
+}
+function addUpdateKey(){
+  const id=selId();
+  setKeys(prev=>{
+    const next=JSON.parse(JSON.stringify(prev));
+    (next[frame()] ??= {})[id]=Math.round(pose()[id]);
+    return next;
+  });
+}
+function deleteKey(f,id){
+  setKeys(prev=>{
+    const next=JSON.parse(JSON.stringify(prev));
+    if(next[f]){ delete next[f][id]; if(!Object.keys(next[f]).length) delete next[f]; }
+    return next;
+  });
+}
+
+/* ============================================================
+ * 5. 塌陷 / 互相顶住 检测
+ * ==========================================================*/
+// 侧视图花瓣脊柱采样,距离过近视为顶住
+function sideSpine(p, angle){
+  const cx=125, baseY=330;
+  const th=angle*Math.PI/180;
+  const tipX=cx + p.len*Math.sin(th);
+  const tipY=baseY - p.len*Math.cos(th);
+  const curl = 26 + p.len*0.18;
+  const pts=[];
+  for(let i=0;i<=12;i++){
+    const t=i/12;
+    const x=cx + (tipX-cx)*t + curl*Math.sin(Math.PI*t)*0.55;
+    const y=baseY + (tipY-baseY)*t - 10*Math.sin(Math.PI*t);
+    pts.push({x,y});
+  }
+  return pts;
+}
+// 侧视瓣身在参数 t 处的半宽(与 ribbonD 的宽度公式保持一致)
+function halfWidthAt(p,t){
+  return p.wid*0.5*Math.sin(Math.PI*Math.min(1,t*.9+.08))*(1-t*.35);
+}
+const collisions = createMemo(()=>{
+  const v=viewPose(), out=[];
+  const petals=ROSE_PARTS.filter(p=>p.layer!=="core");
+  const seen=new Set();
+  for(let i=0;i<petals.length;i++) for(let j=i+1;j<petals.length;j++){
+    const a=petals[i], b=petals[j];
+    // 同层花瓣在侧视投影上天然重叠,不算顶住;只判内层 vs 外层
+    if(a.layer===b.layer) continue;
+    // 含苞阶段(张角 <28°)瓣片都贴着花心,属正常形态,不报警
+    if(Math.max(v[a.id],v[b.id])<28) continue;
+    // 方位角接近(在侧视方向上重叠)才可能顶住
+    let d=Math.abs(a.az-b.az); d=Math.min(d,360-d);
+    if(d>55) continue;
+    const pa=sideSpine(a,v[a.id]), pb=sideSpine(b,v[b.id]);
+    // 跳过共同根部(t<0.4),只比瓣身;净距小于两侧半宽之和的 30% 才算真正顶住
+    let minD=1e9, atT=.5;
+    for(let ia=5;ia<pa.length-1;ia++){
+      const ta=ia/(pa.length-1);
+      for(let ib=5;ib<pb.length-1;ib++){
+        const tb=ib/(pb.length-1);
+        const dd=Math.hypot(pa[ia].x-pb[ib].x, pa[ia].y-pb[ib].y);
+        if(dd<minD){ minD=dd; atT=(ta+tb)/2; }
+      }
+    }
+    const limit=(halfWidthAt(a,atT)+halfWidthAt(b,atT))*0.30;
+    if(minD<limit){
+      const sig=[a.id,b.id].sort().join("|");
+      if(seen.has(sig)) continue; seen.add(sig);
+      out.push({level:"bad", id:a.id, id2:b.id,
+        text:`侧视图:${a.name} 与 ${b.name} 瓣身净距 ${Math.round(minD)}px(阈值 ${Math.round(limit)}px),互相顶住,晾干会翘边`});
+    }
+  }
+  return out;
+});
+const collideIds = createMemo(()=>new Set(collisions().flatMap(c=>[c.id,c.id2]).filter(Boolean)));
+const warnings = createMemo(()=>{
+  const v=viewPose(), list=[];
+  for(const p of ROSE_PARTS){
+    const a=v[p.id];
+    if(p.layer==="outer" && a>78) list.push({level:"bad", id:p.id, text:`${p.name} 张开 ${Math.round(a)}° > 78°,糖片自重下容易塌,建议加支撑或收至 75° 内`});
+    else if(p.layer==="inner" && a>72) list.push({level:"warn", id:p.id, text:`${p.name} 张开 ${Math.round(a)}° 偏大,晾干后可能外翻`});
+  }
+  for(const c of collisions()) list.push(c);
+  return list;
+});
+
+/* ============================================================
+ * 6. 几何:玫瑰正视图(俯视花头)
+ * ==========================================================*/
+const FC={x:210,y:210};
+function petalTip(p, angle){
+  const th=angle*Math.PI/180, az=p.az*Math.PI/180;
+  const r=p.base + p.len*Math.sin(th);
+  return { x:FC.x + r*Math.cos(az), y:FC.y + r*Math.sin(az), th, az };
+}
+function petalPath(p, angle){
+  const {x:tx,y:ty,th,az}=petalTip(p,angle);
+  const open=Math.max(.15,Math.sin(th));
+  const bw=p.wid*open, bx=FC.x+p.base*Math.cos(az), by=FC.y+p.base*Math.sin(az);
+  const nx=-Math.sin(az), ny=Math.cos(az);
+  const b1={x:bx+nx*bw*.5, y:by+ny*bw*.5}, b2={x:bx-nx*bw*.5, y:by-ny*bw*.5};
+  const mx=(bx+tx)/2 + nx*p.wid*.28, my=(by+ty)/2 + ny*p.wid*.28;
+  const mx2=(bx+tx)/2 - nx*p.wid*.28, my2=(by+ty)/2 - ny*p.wid*.28;
+  return `M${b1.x.toFixed(1)},${b1.y.toFixed(1)}
+    Q${mx.toFixed(1)},${my.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)}
+    Q${mx2.toFixed(1)},${my2.toFixed(1)} ${b2.x.toFixed(1)},${b2.y.toFixed(1)}
+    Q${FC.x + nx*4},${FC.y + ny*4} ${b1.x.toFixed(1)},${b1.y.toFixed(1)} Z`;
+}
+function spiralPath(curl){
+  const turns=1.6 + curl/60*1.4;
+  let d="";
+  for(let i=0;i<=40;i++){
+    const t=i/40, a=t*turns*2*Math.PI - Math.PI/2;
+    const r=4 + t*(11+curl*.12);
+    const x=FC.x+r*Math.cos(a), y=FC.y+r*Math.sin(a);
+    d += (i?"L":"M")+x.toFixed(1)+","+y.toFixed(1);
+  }
+  return d;
+}
+function svgPoint(svg, ev){
+  const r=svg.getBoundingClientRect();
+  const vb=(svg.getAttribute("viewBox")||"0 0 420 420").split(/\s+/).map(Number);
+  return { x:(ev.clientX-r.left)*vb[2]/r.width, y:(ev.clientY-r.top)*vb[3]/r.height };
+}
+// solid-h 只给根 <svg> 正确命名空间,子元素会落到 XHTML;
+// 这里用 DOMParser 生成真正的 SVG 节点,props 里的函数仍由 Solid 做细粒度响应式绑定
+// 注意:SVG presentation attribute 不解析 CSS 变量,这里一律用具体色值
+const C = {
+  roseOuter:"#d97c92", roseInner:"#e8a3b3", roseCore:"#c95c75",
+  petalStroke:"rgba(120,60,70,.55)", ghostStroke:"#7a6a5c",
+  doll:"#8d6e5e", ink2:"#7a6a5c", line:"#e0d4c4", panel2:"#f0e7db", bad:"#c0392b", gold:"#c79a3f"
+};
+const _svgDoc = new DOMParser().parseFromString("<svg xmlns='http://www.w3.org/2000/svg'></svg>","image/svg+xml");
+function snode(tag, props={}, children=[]){
+  const el=_svgDoc.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,val] of Object.entries(props)){
+    if(k.startsWith("on") && typeof val==="function"){ el.addEventListener(k.slice(2).toLowerCase(), val); }
+    else if(k==="class" || k==="classList"){ /* class 用静态字符串即可 */ if(typeof val==="string") el.setAttribute("class",val); }
+    else if(val===null || val===undefined || typeof val==="function"){ continue; }
+    else if(k==="style" && typeof val==="object"){ Object.assign(el.style,val); }
+    else el.setAttribute(k,val);
+  }
+  for(const c of [].concat(children)){
+    if(c==null||c===false) continue;
+    el.appendChild(typeof c==="string" ? _svgDoc.createTextNode(c) : c);
+  }
+  return el;
+}
+// 拖花瓣:指针相对花心的径向变化 -> 张开角
+function dragRosePetal(svg, p, ev){
+  ev.preventDefault();
+  const start=svgPoint(svg,ev), startVal=viewPose()[p.id];
+  const az=p.az*Math.PI/180;
+  const radial0=(start.x-FC.x)*Math.cos(az)+(start.y-FC.y)*Math.sin(az);
+  const move=(e)=>{
+    const q=svgPoint(svg,e);
+    const radial=(q.x-FC.x)*Math.cos(az)+(q.y-FC.y)*Math.sin(az);
+    writeValue(p.id, startVal + (radial-radial0)*.55);
+  };
+  const up=()=>{ window.removeEventListener("pointermove",move); window.removeEventListener("pointerup",up); };
+  window.addEventListener("pointermove",move); window.addEventListener("pointerup",up);
+}
+
+/* ============================================================
+ * 7. 几何:人偶骨架(右臂运动学,左臂镜像)
+ * ==========================================================*/
+const FIG={
+  neck:{x:210,y:96}, hip:{x:210,y:248},
+  shoR:{x:172,y:128}, shoL:{x:248,y:128},
+  lenUpper:62, lenFore:58, lenHand:20
+};
+// 局部角度:0=垂直向下,正值向画面外侧抬。存储的左臂值取负后按右臂算
+function chain(base, localAngles){
+  const [sh,el,wr]=localAngles;
+  const dir=(a)=>({x:Math.sin(a*Math.PI/180), y:Math.cos(a*Math.PI/180)});
+  const d1=dir(sh);
+  const elbow={x:base.x+FIG.lenUpper*d1.x, y:base.y+FIG.lenUpper*d1.y};
+  const d2=dir(sh+el);
+  const wrist={x:elbow.x+FIG.lenFore*d2.x, y:elbow.y+FIG.lenFore*d2.y};
+  const d3=dir(sh+el+wr);
+  const hand={x:wrist.x+FIG.lenHand*d3.x, y:wrist.y+FIG.lenHand*d3.y};
+  return {elbow,wrist,hand};
+}
+function armChains(values){
+  const r=chain(FIG.shoR,[values.R_sho, values.R_elb, values.R_wri]);
+  // 左臂:取右肩为镜像基准,局部角 = 存储值取负,再把 x 坐标以 x=210 镜像
+  const mirrorBase={x:FIG.shoR.x, y:FIG.shoL.y};
+  const rLocal=chain(mirrorBase,[-values.L_sho,-values.L_elb,-values.L_wri]);
+  const l={
+    elbow:{x:210-(rLocal.elbow.x-210), y:rLocal.elbow.y},
+    wrist:{x:210-(rLocal.wrist.x-210), y:rLocal.wrist.y},
+    hand :{x:210-(rLocal.hand.x-210),  y:rLocal.hand.y}
+  };
+  return {R:r, L:l};
+}
+function angleTo(svg, center, ev){
+  const q=svgPoint(svg,ev);
+  return Math.atan2(q.x-center.x, q.y-center.y)*180/Math.PI; // 0=向下,顺时针(画面右侧)为正
+}
+function dragDollJoint(svg, part, ev){
+  ev.preventDefault();
+  const values={...viewPose()};
+  const isLeft=part.side==="L";
+  const base = isLeft ? FIG.shoL : FIG.shoR;
+  const chainsNow=()=>armChains(values);
+  const c0=chainsNow()[part.side];
+  const pivot = part.joint==="sho" ? base : part.joint==="elb" ? c0.elbow : c0.wrist;
+  const a0=angleTo(svg,pivot,ev);
+  const move=(e)=>{
+    const a1=angleTo(svg,pivot,e);
+    // 屏幕上角度增量:右臂直接叠加;左臂镜像,增量取负后仍按"正值外抬"的存储约定叠加
+    let delta=a1-a0;
+    if(isLeft) delta=-delta;
+    writeValue(part.id, values[part.id] + delta);
+    values[part.id]=valueAt(part.id,frame()); // 读回夹取后的值,保持后续拖动基准
+  };
+  const up=()=>{ window.removeEventListener("pointermove",move); window.removeEventListener("pointerup",up); };
+  window.addEventListener("pointermove",move); window.addEventListener("pointerup",up);
+}
+
+/* ============================================================
+ * 8. 播放
+ * ==========================================================*/
+let playTimer=null;
+function togglePlay(){
+  if(playing()){ stopPlay(); return; }
+  setPlaying(true);
+  if(frame()>=LAST_FRAME) setFrame(0);
+  let last=performance.now();
+  playTimer=setInterval(()=>{
+    const now=performance.now();
+    if(now-last>=120){
+      last=now;
+      setFrame(f=>{
+        if(f>=LAST_FRAME){ stopPlay(); return LAST_FRAME; }
+        return f+1;
+      });
+    }
+  },40);
+}
+function stopPlay(){ setPlaying(false); if(playTimer){clearInterval(playTimer); playTimer=null;} }
+onCleanup(()=>stopPlay());
+
+/* ============================================================
+ * 9. 造型组存取
+ * ==========================================================*/
+function saveSet(name){
+  const list=[...sets()];
+  list.unshift({
+    id:"set_"+Date.now(), name, savedAt:new Date().toLocaleString("zh-CN"),
+    lastFrame:LAST_FRAME, keys:JSON.parse(JSON.stringify(keys()))
+  });
+  persistSets(list.slice(0,20));
+}
+function loadSet(s){
+  setKeys(JSON.parse(JSON.stringify(s.keys)));
+  setFrame(0); setDry(false);
+  setModal(null);
+}
+function deleteSet(id){ persistSets(sets().filter(s=>s.id!==id)); }
+function exportJSON(){
+  return JSON.stringify({app:"sugar-pose-studio", version:1, lastFrame:LAST_FRAME, keys:keys()},null,2);
+}
+function importJSON(text){
+  const data=JSON.parse(text);
+  if(!data.keys || typeof data.keys!=="object") throw new Error("文件里没有 keys 数据");
+  setKeys(data.keys); setFrame(0); setModal(null);
+}
+
+/* ============================================================
+ * 10. 视图组件
+ * ==========================================================*/
+function RoseFront(){
+  const ordered=createMemo(()=>[...ROSE_PARTS].sort((a,b)=>{
+    // 外层先画、内层后画、花心最上
+    const w={outer:0,inner:1,core:2};
+    return w[a.layer]-w[b.layer] || a.az-b.az;
+  }));
+  // 用真实 SVG 节点构建;事件用 spread,响应式几何/样式属性用 bindAttr/bindStyle
+  function buildPetal(p){
+    const g=snode("g",{"data-petal":p.id, class:"petal"});
+    bindClass(g,()=>selId()===p.id?"petal sel":"petal");
+    spread(g,{
+      onPointerDown:(e)=>{ if(dry())return; setSelId(p.id); setView("rose"); dragRosePetal(g.ownerSVGElement,p,e); } });
+
+    // 叠影(上一帧)
+    const ghostG=snode("g",{class:"ghost"});
+    const ghostPath=snode("path",{fill:p.layer==="outer"?C.roseOuter:p.layer==="inner"?C.roseInner:C.roseCore,
+      stroke:C.ink2,"stroke-dasharray":"4 3"});
+    bindAttr(ghostPath,"d",()=>prevPose()?petalPath(p,prevPose().values[p.id]):"");
+    bindStyle(ghostG,()=>({display:prevPose()?"":"none"}));
+    ghostG.appendChild(ghostPath); g.appendChild(ghostG);
+
+    const fill = p.layer==="outer"?C.roseOuter:p.layer==="inner"?C.roseInner:C.roseCore;
+    const path=snode("path",{fill,"fill-opacity":p.layer==="core"?.95:.82});
+    bindAttr(path,"d",()=>petalPath(p,viewPose()[p.id]));
+    bindAttr(path,"stroke",()=>collideIds().has(p.id)?C.bad:selId()===p.id?C.gold:"rgba(120,60,70,.55)");
+    bindAttr(path,"stroke-width",()=>selId()===p.id?2.4:1.2);
+    g.appendChild(path);
+
+    if(p.layer!=="core"){
+      const line=snode("line",{stroke:"rgba(120,60,70,.35)","stroke-width":1,"stroke-dasharray":"3 3",
+        x1:FC.x+p.base*Math.cos(p.az*Math.PI/180), y1:FC.y+p.base*Math.sin(p.az*Math.PI/180)});
+      bindAttr(line,"x2",()=>petalTip(p,viewPose()[p.id]).x);
+      bindAttr(line,"y2",()=>petalTip(p,viewPose()[p.id]).y);
+      g.appendChild(line);
+    }
+    if(p.layer==="core"){
+      const sp=snode("path",{fill:"none",stroke:"rgba(90,30,45,.7)","stroke-width":1.6});
+      bindAttr(sp,"d",()=>spiralPath(viewPose()[p.id]));
+      g.appendChild(sp);
+    }
+    const mark=snode("circle",{class:"warnmark",r:6});
+    bindAttr(mark,"cx",()=>petalTip(p,viewPose()[p.id]).x);
+    bindAttr(mark,"cy",()=>petalTip(p,viewPose()[p.id]).y);
+    bindStyle(mark,()=>({display:collideIds().has(p.id)?"":"none"}));
+    g.appendChild(mark);
+    return g;
+  }
+  const root=snode("svg",{class:"stage-svg",viewBox:"0 0 420 420"});
+  root.appendChild(snode("circle",{cx:FC.x,cy:FC.y,r:185,fill:C.panel2,opacity:".35"}));
+  const layer=snode("g");
+  // ordered 是静态部件列表,一次构建即可,内部属性由各自 spread 响应
+  for(const p of ordered()) layer.appendChild(buildPetal(p));
+  root.appendChild(layer);
+  return root;
+}
+
+function RoseSide(){
+  // 侧视:方位角 90° 朝观察者;az 与 90° 差越小越靠前
+  const ordered=createMemo(()=>[...ROSE_PARTS].sort((a,b)=>{
+    const da=p=>Math.min(Math.abs(p.az-90),360-Math.abs(p.az-90));
+    return da(b)-da(a);
+  }));
+  function ribbonD(p, angle){
+    const pts=sideSpine(p,angle);
+    const widths=pts.map((_,i)=>{
+      const t=i/(pts.length-1);
+      return p.wid*0.5*Math.sin(Math.PI*Math.min(1,t*.9+.08))*(1-t*.35);
+    });
+    let left=[],right=[];
+    for(let i=0;i<pts.length;i++){
+      const a=pts[Math.max(0,i-1)], b=pts[Math.min(pts.length-1,i+1)];
+      let tx=b.x-a.x, ty=b.y-a.y; const L=Math.hypot(tx,ty)||1; tx/=L; ty/=L;
+      const nx=-ty, ny=tx;
+      left.push([pts[i].x+nx*widths[i], pts[i].y+ny*widths[i]]);
+      right.push([pts[i].x-nx*widths[i], pts[i].y-ny*widths[i]]);
+    }
+    return [`M${left[0][0].toFixed(1)},${left[0][1].toFixed(1)}`,
+      ...left.slice(1).map(q=>`L${q[0].toFixed(1)},${q[1].toFixed(1)}`),
+      ...right.reverse().map(q=>`L${q[0].toFixed(1)},${q[1].toFixed(1)}`),"Z"].join(" ");
+  }
+  const depthOf=p=>Math.min(Math.abs(p.az-90),360-Math.abs(p.az-90));
+  const pane=document.createElement("div");
+  pane.className="side-pane";
+  const label=document.createElement("span");
+  label.className="slabel"; label.textContent="侧视图(沿方位角 90° 看)· 红边=顶住";
+  pane.appendChild(label);
+
+  const svg=snode("svg",{class:"stage-svg",viewBox:"0 0 250 420"});
+  svg.appendChild(snode("line",{x1:20,y1:330,x2:230,y2:330,stroke:C.line}));
+  svg.appendChild(snode("line",{x1:125,y1:60,x2:125,y2:340,stroke:C.line,"stroke-dasharray":"3 4"}));
+
+  // 叠影层
+  const ghostG=snode("g",{class:"ghost"});
+  const ghostPaths=ROSE_PARTS.filter(p=>p.layer!=="core").map(p=>{
+    const path=snode("path",{fill:p.layer==="outer"?C.roseOuter:C.roseInner,
+      "fill-opacity":.28,stroke:"rgba(120,60,70,.5)","stroke-width":1,"stroke-dasharray":"4 3"});
+    bindAttr(path,"d",()=>prevPose()?ribbonD(p,prevPose().values[p.id]):"");
+    return path;
+  });
+  bindStyle(ghostG,()=>({display:prevPose()?"":"none"}));
+  ghostPaths.forEach(el=>ghostG.appendChild(el));
+  svg.appendChild(ghostG);
+
+  for(const p of ordered()){
+    if(p.layer==="core"){
+      const path=snode("path",{fill:C.roseCore,"fill-opacity":.9,stroke:"rgba(120,60,70,.5)"});
+      bindAttr(path,"d",()=>{
+        const a=viewPose()[p.id]*Math.PI/180;
+        const tx=125+34*Math.sin(a), ty=330-34*Math.cos(a);
+        return `M117,330 Q${(117+tx)/2},${(330+ty)/2-12} ${tx},${ty}
+                Q${(133+tx)/2},${(330+ty)/2-12} 133,330 Z`;
+      });
+      svg.appendChild(path);
+    }else{
+      const g=snode("g",{"data-petal":p.id,class:"petal"});
+      bindClass(g,()=>selId()===p.id?"petal sel":"petal");
+      spread(g,{
+        onPointerDown:(e)=>{ if(dry())return; setSelId(p.id); dragRosePetal(g.ownerSVGElement,p,e); } });
+      const path=snode("path",{fill:p.layer==="outer"?C.roseOuter:C.roseInner,
+        "fill-opacity":.45+(1-depthOf(p)/180)*.5});
+      bindAttr(path,"d",()=>ribbonD(p,viewPose()[p.id]));
+      bindAttr(path,"stroke",()=>collideIds().has(p.id)?C.bad:"rgba(120,60,70,.5)");
+      g.appendChild(path);
+      svg.appendChild(g);
+    }
+  }
+  pane.appendChild(svg);
+  return pane;
+}
+
+function DollStage(){
+  const chains=createMemo(()=>armChains(viewPose()));
+  const ghost=createMemo(()=> prevPose()? armChains(prevPose().values):null);
+  const jointAt=(side,joint)=>{
+    const c=chains()[side];
+    const base=side==="R"?FIG.shoR:FIG.shoL;
+    return joint==="sho"?base:joint==="elb"?c.elbow:c.wrist;
+  };
+  const svg=snode("svg",{class:"stage-svg",viewBox:"0 0 420 420"});
+  svg.appendChild(snode("circle",{cx:210,cy:60,r:30,fill:C.panel2,stroke:C.doll}));
+  const staticBone=(x1,y1,x2,y2)=>snode("line",{class:"bone",x1,y1,x2,y2});
+  svg.appendChild(staticBone(FIG.neck.x,FIG.neck.y,FIG.hip.x,FIG.hip.y));
+  svg.appendChild(staticBone(FIG.neck.x,112,FIG.shoR.x,FIG.shoR.y));
+  svg.appendChild(staticBone(FIG.neck.x,112,FIG.shoL.x,FIG.shoL.y));
+  svg.appendChild(staticBone(FIG.hip.x,FIG.hip.y,182,360));
+  svg.appendChild(staticBone(FIG.hip.x,FIG.hip.y,238,360));
+
+  // 叠影骨架(每臂 肩→肘、肘→腕、腕→手 三段)
+  const ghostG=snode("g",{class:"ghost"});
+  for(const side of ["R","L"]){
+    const base=side==="R"?FIG.shoR:FIG.shoL;
+    const segs=[["s",base,"elbow"],["e","elbow","wrist"],["w","wrist","hand"]];
+    for(const [,fromKey,toKey] of segs){
+      const line=snode("line",{class:"bone"});
+      const pt=(key)=> key===base? base : ghost()[side][key];
+      bindAttr(line,"x1",()=>ghost()?pt(fromKey).x:0);
+      bindAttr(line,"y1",()=>ghost()?pt(fromKey).y:0);
+      bindAttr(line,"x2",()=>ghost()?ghost()[side][toKey].x:0);
+      bindAttr(line,"y2",()=>ghost()?ghost()[side][toKey].y:0);
+      bindStyle(line,()=>({display:ghost()?"":"none"}));
+      ghostG.appendChild(line);
+    }
+  }
+  bindStyle(ghostG,()=>({display:ghost()?"":"none"}));
+  svg.appendChild(ghostG);
+
+  // 实时骨架:每条臂三段
+  for(const side of ["R","L"]){
+    const base=side==="R"?FIG.shoR:FIG.shoL;
+    const segs=[["upper",base,"elbow"],["fore","elbow","wrist"],["hand","wrist","hand"]];
+    for(const [,fromPt,toKey] of segs){
+      const line=snode("line",{class:"bone"+(side==="L"?" back":"")});
+      bindAttr(line,"x1",()=>(fromPt===base?base:chains()[side][fromPt]).x);
+      bindAttr(line,"y1",()=>(fromPt===base?base:chains()[side][fromPt]).y);
+      bindAttr(line,"x2",()=>chains()[side][toKey].x);
+      bindAttr(line,"y2",()=>chains()[side][toKey].y);
+      svg.appendChild(line);
+    }
+  }
+  // 肩/肘/腕转点
+  for(const part of DOLL_PARTS){
+    const c=snode("circle",{class:"joint-handle joint",r:part.joint==="wri"?7:9});
+    bindClass(c,()=>"joint-handle joint"+(selId()===part.id?" sel":""));
+    bindAttr(c,"cx",()=>jointAt(part.side,part.joint).x);
+    bindAttr(c,"cy",()=>jointAt(part.side,part.joint).y);
+    spread(c,{
+      onPointerDown:(e)=>{ if(dry())return; e.stopPropagation(); setSelId(part.id);
+        dragDollJoint(c.ownerSVGElement,part,e); }
+    });
+    svg.appendChild(c);
+  }
+  const txt=snode("text",{x:20,y:30,class:"small",fill:C.ink2});
+  txt.textContent="拖肩/肘/腕圆点摆手臂(正值=向外抬)";
+  svg.appendChild(txt);
+  return svg;
+}
+
+/* ---------- 对象树 ---------- */
+function Tree(){
+  const group=(title, parts)=>html`
+    <div class="tree-group">
+      <div class="gname">${title}</div>
+      ${parts.map(p=>html`
+        <div class="tree-item" classList=${{"sel":()=>selId()===p.id}}
+          onClick=${()=>{ setSelId(p.id); setView(p.kind==="rose"?"rose":"doll"); }}>
+          <span class="dot" style=${`background:${p.kind==="rose"
+            ?(p.layer==="outer"?C.roseOuter:p.layer==="inner"?C.roseInner:C.roseCore)
+            :C.doll}`}></span>
+          <span>${p.name}</span>
+          ${()=>collideIds().has(p.id)?html`<span class="coll">!</span>`
+            :keyFramesOf(p.id).length?html`<span class="km">◆${keyFramesOf(p.id).length}</span>`:null}
+        </div>`)}
+    </div>`;
+  return html`${group("糖艺玫瑰",ROSE_PARTS)}${group("翻糖人偶",DOLL_PARTS)}`;
+}
+
+/* ---------- 检查器 ---------- */
+function Inspector(){
+  // 静态结构 + 响应式绑定:避免整体重建导致滑杆拖拽中断
+  return html`
+      <div class="body">
+        <div class="insp-name">${()=>PART[selId()].name}</div>
+        <div class="insp-kind">${()=>PART[selId()].kind==="rose"
+          ?(PART[selId()].layer==="core"?"花心卷曲角度":"花瓣张开角度 · 绕花心旋转")
+          :`骨架转点 · 角度 ${PART[selId()].min}° ~ ${PART[selId()].max}°`}</div>
+        ${()=>warnings().filter(w=>w.id===selId() || w.id2===selId())
+          .map(w=>html`<div class=${"alert "+w.level}>${w.text}</div>`)}
+        <div class="row">
+          <label><span>当前角度</span><b>${()=>Math.round(viewPose()[selId()]*10)/10}°</b></label>
+          <input type="range"
+            min=${()=>PART[selId()].min} max=${()=>PART[selId()].max} step=${()=>PART[selId()].step}
+            value=${()=>Math.round(pose()[selId()])}
+            disabled=${()=>dry()}
+            onInput=${(e)=>writeValue(selId(), +e.currentTarget.value)}/>
+          <input type="number"
+            min=${()=>PART[selId()].min} max=${()=>PART[selId()].max} step=${()=>PART[selId()].step}
+            value=${()=>Math.round(pose()[selId()])}
+            disabled=${()=>dry()} style=${{"margin-top":"6px"}}
+            onChange=${(e)=>writeValue(selId(), +e.currentTarget.value)}/>
+        </div>
+        <div class="kv"><span>当前帧</span><b>${()=>frame()} / ${LAST_FRAME}</b></div>
+        <div class="kv"><span>本部件关键帧</span><b>${()=>keyFramesOf(selId()).join(", ")||"—"}</b></div>
+        <div class="kv"><span>最近关键帧</span><b>${()=>nearestKey()===null?"—":nearestKey()}</b></div>
+        <div style=${{"display":"flex","gap":"6px","margin":"10px 0"}}>
+          <button onClick=${addUpdateKey} disabled=${()=>dry()}>◆ 在第 ${()=>frame()} 帧存关键帧</button>
+          <button onClick=${()=>deleteKey(frame(),selId())}
+            disabled=${()=>!hasKeyAt(frame(),selId())}>删本帧</button>
+        </div>
+        ${()=>PART[selId()].kind==="rose"?html`
+          <div class="kv"><span>方位角(固定)</span><b>${()=>PART[selId()].layer==="core"?"—":PART[selId()].az+"°"}</b></div>
+          <div class="kv"><span>瓣长 / 瓣宽</span><b>${()=>PART[selId()].len} / ${PART[selId()].wid}</b></div>
+          <div class=${()=>"alert "+(pose()[selId()]>78?"bad":pose()[selId()]>68?"warn":"ok")}>
+            ${()=>pose()[selId()]>78?"张开过大,晾干易塌陷,建议 ≤75°"
+              :pose()[selId()]>68?"接近安全上限,注意支撑":"在安全张开范围内"}
+          </div>`:html`
+          <div class="kv"><span>转点类型</span><b>${()=>({sho:"肩关节",elb:"肘关节",wri:"腕关节"})[PART[selId()].joint]}</b></div>
+          <div class="small">角度约定:0° 自然下垂,正值向身体外侧抬起,负值向内收。</div>`}
+        ${()=>dry()?html`<div class="alert warn" style=${{"margin-top":"10px"}}>
+          定型预览中:角度已固定,外层花瓣按自重模拟下垂,退出定型后可继续调整。</div>`:null}
+      </div>`;
+}
+
+/* ---------- 时间轴:每个部件一条轨道 ---------- */
+function Timeline(){
+  const pct=(f)=>`${(f/LAST_FRAME)*100}%`;
+  const seek=(ev, el)=>{
+    const r=el.getBoundingClientRect();
+    const f=Math.round((ev.clientX-r.left)/r.width*LAST_FRAME);
+    setFrame(Math.max(0,Math.min(LAST_FRAME,f)));
+  };
+  const track=(p)=>html`
+    <div class="track" classList=${{"sel":()=>selId()===p.id}}>
+      <div class="tname" onClick=${()=>{setSelId(p.id); setView(p.kind==="rose"?"rose":"doll");}}>${p.name}</div>
+      <div class="tlane" onPointerDown=${(e)=>{
+          const diamond=e.target.closest(".key");
+          if(diamond){ setFrame(+diamond.dataset.frame); setSelId(p.id); return; }
+          seek(e,e.currentTarget);
+        }}
+        onDblClick=${(e)=>{ setSelId(p.id); seek(e,e.currentTarget); addUpdateKey(); }}>
+        ${()=>keyFramesOf(p.id).map(f=>html`<span class="key"
+            classList=${{"selkey":()=>hasKeyAt(f,selId())&&f===frame()}}
+            data-frame=${f} style=${{left:pct(f)}}
+            onContextMenu=${(e)=>{e.preventDefault(); deleteKey(f,p.id);}}></span>`)}
+      </div>
+    </div>`;
+  return html`<div class="panel timeline">
+      <div class="tl-head">
+        <button class="primary" onClick=${togglePlay}>${()=>playing()?"⏸ 暂停":"▶ 播放"}</button>
+        <button onClick=${()=>setFrame(0)}>⏮ 回开头</button>
+        <button onClick=${()=>setFrame(f=>Math.max(0,f-1))}>上一帧</button>
+        <button onClick=${()=>setFrame(f=>Math.min(LAST_FRAME,f+1))}>下一帧</button>
+        <span class="chip">${()=>`帧 ${frame()} / ${LAST_FRAME}`}</span>
+        <span class="spacer" style=${{"flex":"0 0 6px"}}></span>
+        <button classList=${{"toggled":onion}} onClick=${()=>setOnion(v=>!v)}>
+          👻 叠影(上一帧)</button>
+        <label class="small">间隔
+          <input type="range" min="1" max="5" value=${onionGap()} style=${{width:"70px"}}
+            onInput=${(e)=>setOnionGap(+e.currentTarget.value)}/> ${()=>onionGap()} 帧</label>
+        <button classList=${{"toggled":dry}} onClick=${()=>setDry(v=>!v)}>
+          ${()=>dry()?"退出定型预览":"🧁 定型预览(晾干)"}</button>
+      </div>
+      <div class="tl-scroll">
+        <div class="tl-inner" style=${{"margin-left":"150px"}}>
+          <div class="ruler">
+            ${Array.from({length:LAST_FRAME+1},(_,f)=> f%5===0?html`
+              <span class="tick ${f%10===0?"major":""}" style=${{left:pct(f)}}>${f}</span>`:null)}
+            <div class="playhead" style=${{left:()=>pct(frame())}}></div>
+          </div>
+        </div>
+        <div class="tl-inner">
+          ${ALL_PARTS.map(track)}
+        </div>
+      </div>
+      <div class="legend">
+        <span><i style=${{"background":C.gold}}></i>关键帧(双击轨道空白处加帧,右键菱形删帧)</span>
+        <span>拖时间指针查看插值中间形态;在某帧改角度会自动写入该帧关键帧,前后姿态跟着顺过去</span>
+      </div>
+    </div>`;
+}
+
+/* ---------- 弹窗:造型组 ---------- */
+function SetsModal(){
+  const [name,setName]=createSignal("姿态组 "+new Date().toLocaleString("zh-CN",{hour12:false}));
+  return html`<div class="modal-mask" onClick=${(e)=>{if(e.target===e.currentTarget)setModal(null);}}>
+    <div class="modal">
+      <h2>造型组 · 交给糖花师傅照着摆</h2>
+      <div class="mbody">
+        <div style=${{"display":"flex","gap":"8px","margin-bottom":"12px"}}>
+          <input type="text" value=${name()} onInput=${(e)=>setName(e.currentTarget.value)}
+            style=${{flex:1,padding:"7px 10px",border:"1px solid var(--line)","border-radius":"8px",
+              background:"var(--bg)",color:"var(--ink)","font":"inherit"}}/>
+          <button class="primary" onClick=${()=>{saveSet(name());}}>保存当前姿态</button>
+        </div>
+        ${sets().length===0?html`<div class="small">还没有保存过造型组。</div>`:
+          sets().map(s=>html`<div class="set-card">
+            <div class="meta"><b>${s.name}</b><span>${s.savedAt} · 关键帧 ${Object.keys(s.keys).length} 个帧位</span></div>
+            <button onClick=${()=>loadSet(s)}>载入</button>
+            <button onClick=${()=>deleteSet(s.id)}>删除</button>
+          </div>`)}
+      </div>
+      <div class="mfoot">
+        <button onClick=${()=>setModal("export")}>导出 JSON</button>
+        <button onClick=${()=>setModal("import")}>导入 JSON</button>
+        <button onClick=${()=>setModal("angleTable")}>角度明细表</button>
+        <button onClick=${()=>setModal(null)}>关闭</button>
+      </div>
+    </div></div>`;
+}
+function ExportModal(){
+  const text=createMemo(exportJSON);
+  return html`<div class="modal-mask" onClick=${(e)=>{if(e.target===e.currentTarget)setModal(null);}}>
+    <div class="modal">
+      <h2>导出姿态 JSON</h2>
+      <div class="mbody"><textarea class="json" readOnly>${text()}</textarea></div>
+      <div class="mfoot">
+        <button class="primary" onClick=${async()=>{
+          try{ await navigator.clipboard.writeText(text()); }
+          catch{ const t=document.querySelector("textarea.json"); t.select(); document.execCommand("copy"); }
+        }}>复制到剪贴板</button>
+        <button onClick=${()=>{
+          const blob=new Blob([text()],{type:"application/json"});
+          const a=document.createElement("a");
+          a.href=URL.createObjectURL(blob); a.download="sugar-pose-set.json"; a.click();
+          URL.revokeObjectURL(a.href);
+        }}>下载文件</button>
+        <button onClick=${()=>setModal("sets")}>返回</button>
+      </div>
+    </div></div>`;
+}
+function ImportModal(){
+  const [text,setName2]=createSignal("");
+  const [err,setErr]=createSignal("");
+  return html`<div class="modal-mask" onClick=${(e)=>{if(e.target===e.currentTarget)setModal(null);}}>
+    <div class="modal">
+      <h2>导入姿态 JSON</h2>
+      <div class="mbody">
+        <textarea class="json" placeholder='粘贴之前导出的 {"app":"sugar-pose-studio",...} JSON'
+          onInput=${(e)=>setName2(e.currentTarget.value)}></textarea>
+        ${err()?html`<div class="alert bad" style=${{"margin-top":"8px"}}>${err()}</div>`:null}
+      </div>
+      <div class="mfoot">
+        <button class="primary" onClick=${()=>{ try{ importJSON(text()); setErr(""); }catch(e){ setErr(e.message); } }}>
+          导入并替换当前姿态</button>
+        <button onClick=${()=>setModal("sets")}>返回</button>
+      </div>
+    </div></div>`;
+}
+function AngleTableModal(){
+  // 每个部件在所有关键帧位上的角度,师傅照表摆
+  const frames=sortedKeyFrames();
+  return html`<div class="modal-mask" onClick=${(e)=>{if(e.target===e.currentTarget)setModal(null);}}>
+    <div class="modal">
+      <h2>角度明细表(师傅照帧摆位)</h2>
+      <div class="mbody">
+        <table class="angles">
+          <thead><tr><th>部件</th>${frames.map(f=>html`<th>${f}</th>`)}</tr></thead>
+          <tbody>
+            ${ALL_PARTS.map(p=>html`<tr>
+              <td class="name">${p.name}</td>
+              ${frames.map(f=>html`<td>${keys()[f][p.id]===undefined?"·":Math.round(keys()[f][p.id])+"°"}</td>`)}
+            </tr>`)}
+          </tbody>
+        </table>
+      </div>
+      <div class="mfoot">
+        <button class="primary" onClick=${()=>window.print()}>打印</button>
+        <button onClick=${()=>setModal("sets")}>返回</button>
+      </div>
+    </div></div>`;
+}
+
+/* ============================================================
+ * 11. 主界面
+ * ==========================================================*/
+function switchView(v){
+  setView(v);
+  // 检查器跟随舞台:切到另一类对象时自动选中该类第一个部件
+  if(PART[selId()]?.kind !== v) setSelId(v==="rose"?"out0":"R_sho");
+}
+function App(){
+  return html`
+    <header class="topbar">
+      <div class="brand">🧁 糖艺姿态工作室
+        <small>糖玫瑰分部件张角 + 翻糖人偶骨架 · 关键帧插值造型台</small>
+      </div>
+      <div class="toolbar">
+        <button classList=${{"toggled":()=>view()==="rose"}} onClick=${()=>switchView("rose")}>🌹 玫瑰舞台</button>
+        <button classList=${{"toggled":()=>view()==="doll"}} onClick=${()=>switchView("doll")}>🧍 人偶舞台</button>
+      </div>
+      <span class="spacer"></span>
+      ${()=>dry()?html`<span class="dry-banner">定型预览 · 晾干形态</span>`:null}
+      ${()=>warnings().length?html`<span class="chip"
+          classList=${{"bad":()=>warnings().some(w=>w.level==="bad"),
+                        "warn":()=>warnings().every(w=>w.level!=="bad")}}>
+        ⚠ ${()=>warnings().length} 条提示</span>`:html`<span class="chip ok">形态检查通过</span>`}
+      <button class="primary" onClick=${()=>setModal("sets")}>💾 造型组</button>
+      <button onClick=${()=>setHelpOpen(v=>!v)}>帮助</button>
+    </header>
+
+    ${()=>helpOpen()?html`<div class="help">
+      <div>
+        <b>工作流:</b>
+        ① 左侧对象树选部件(或直接在画布点花瓣/关节)→
+        ② 直接拖动调角,或用右侧滑杆精调;正视图与<b>侧视图</b>联动,红边代表花瓣互相顶住 →
+        ③ 拖动底部时间指针,双击轨道空白处打关键帧;在任意帧改角度会自动落帧,前后帧线性插值 →
+        ④ 打开「叠影」翻回上一帧对照着收角度(例:第 37 帧发现左臂抬太高,回 36 帧把肘收一点,后面自动顺过去)→
+        ⑤「定型预览」固定当前帧看晾干形态,张角过大会标红提示易塌 →
+        ⑥ 存成造型组,导出 JSON 或打印角度明细表交给师傅。
+        <span class="small">本工具面向立体糖花 / 翻糖人偶造型;只做平面裱花的场景用不到分部件立体张角。</span>
+      </div>
+      <button onClick=${()=>setHelpOpen(false)}>知道了</button>
+    </div>`:null}
+
+    <div class="layout">
+      <div class="panel"><h3>对象树</h3><div class="body"><${Tree}/></div></div>
+
+      <div class="panel stage">
+        <div class="stagebar">
+          <b>${()=>view()==="rose"?"糖艺玫瑰 · 正视图(俯视花头)":"翻糖人偶 · 骨架姿态"}</b>
+          <span class="spacer" style=${{flex:1}}></span>
+          ${()=>view()==="rose"?html`
+            <span class="small">外层花瓣张角 ${()=>Math.round(viewPose().out0)}° ~
+              ${()=>Math.round(Math.max(...roseIds.filter(id=>PART[id].layer==="outer").map(id=>viewPose()[id])))}°</span>`:null}
+        </div>
+        <div class="canvas-wrap">
+          ${()=> view()==="rose" ? RoseFront() : DollStage()}
+          ${()=>view()==="rose"?RoseSide():null}
+        </div>
+      </div>
+
+      <div class="panel"><h3>角度数值</h3><${Inspector}/></div>
+
+      <${Timeline}/>
+    </div>
+
+    ${()=>modal()==="sets"?SetsModal():modal()==="export"?ExportModal()
+      :modal()==="import"?ImportModal():modal()==="angleTable"?AngleTableModal():null}
+  `;
+}
+
+render(App, document.getElementById("app"));
+</script>
+</body>
+</html>
