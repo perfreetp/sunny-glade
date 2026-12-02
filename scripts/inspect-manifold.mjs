@@ -1,0 +1,14 @@
+import ModuleFactory from 'manifold-3d';
+const mod = await ModuleFactory();
+mod.setup();
+const { Manifold } = mod;
+const proto = Object.getPrototypeOf(Manifold.prototype);
+console.log('Manifold.prototype methods:', Object.getOwnPropertyNames(Manifold.prototype).filter(n => n !== 'constructor').join(', '));
+console.log('static:', Object.getOwnPropertyNames(Manifold).filter(n => n !== 'length' && n !== 'name' && n !== 'prototype').join(', '));
+const c = Manifold.cylinder(2, 5, 5, 32);
+console.log('cyl own proto keys:', Object.getOwnPropertyNames(Object.getPrototypeOf(c)).join(', '));
+const c2 = Manifold.cylinder(2, 4, 4, 32);
+const inter = c.intersect ? c.intersect(c2) : 'no instance intersect';
+console.log('inter type:', typeof inter, inter && inter.constructor && inter.constructor.name);
+console.log('inter keys:', inter ? Object.getOwnPropertyNames(Object.getPrototypeOf(inter)).slice(0, 60).join(', ') : '');
+process.exit(0);

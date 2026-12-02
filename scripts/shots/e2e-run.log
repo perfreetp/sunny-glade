@@ -1,0 +1,43 @@
+START card has guests: true | bottom preview: true
+RATIO: 1.01H / D₀
+IFACE cards: 2 | canvas: { w: 752, h: 840 } | scene bridge: true
+CAMERA: {"pos":[63,50.8,79.3],"target":[0,10.2,0],"aspect":0.9}
+IF0 pillar chips (default mid=17.3 -> expect 2): [ '1-1', '1-2' ]
+After mid size=21, IF0 chips (expect 3): [ '1-1', '1-2', '1-3' ]
+Recent log: [
+  '接口1（底层 → 中层）柱位重新排布：2 根 → 3 根（中层尺寸 21cm）',
+  '新建三层蛋糕：20 人 → 底层直径 24cm；三层尺寸 24 / 17.3 / 12.5cm'
+]
+IF0 status: 2 根露边 | bad chips: 2 [ '1-2 🔴', '1-3 🔴' ]
+IF0 warnings: [
+  '● 2 根柱顶从中层边缘露出（柱号 1-2、1-3），已在柱顶标红点',
+  '▲ 中层相对底层悬空约 31%，超过 28% 阈值，建议添加中柱'
+]
+Center-pillar suggestion button present: true
+Center pillar chips after add: [ '1-中·中柱' ]
+Ring drag attempt 1 -> { angle: 86.26698109269125, dist: 1.8 }
+DIAGRAM svg: {
+  hasTitle: true,
+  hasPillarTable: true,
+  hasBoard: true,
+  hasRedLegend: true,
+  pillarRows: 6,
+  svgLen: 51498
+}
+Back to studio OK
+
+--- console errors (0 total) ---
+
+=== ASSERTIONS ===
+PASS  start card rendered
+PASS  canvas + scene bridge
+PASS  default IF0 has 2 pillars
+PASS  grow mid to 21 -> 3 pillars
+PASS  offset 7 -> danger status
+PASS  red pillar chip present
+PASS  center pillar added
+PASS  ring drag changed angle
+PASS  diagram svg complete
+PASS  no page/console errors
+
+ALL BROWSER CHECKS PASSED
