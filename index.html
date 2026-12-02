@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314161f'/%3E%3Cpath d='M16 6l7 10h-4l3 5H10l3-5H9z' fill='%23f5c96b'/%3E%3Crect x='7' y='23' width='18' height='3' rx='1.5' fill='%23e11d48'/%3E%3C/svg%3E" />
+    <title>幕序 · 同人展舞台节目单协同编排</title>
+    <style>
+      #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        background: #f4f5f7; color: #1f2430; font: 15px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; }
+      #boot .spin { width: 22px; height: 22px; margin-right: 10px; border: 3px solid #d7dae2;
+        border-top-color: #4f46e5; border-radius: 50%; animation: bootspin .8s linear infinite; }
+      @keyframes bootspin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="boot"><span class="spin"></span>正在载入协同节目单…</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
