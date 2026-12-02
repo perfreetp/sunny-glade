@@ -1,0 +1,10 @@
+{
+  "name": "lab-scheduler-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "seed": "node -e \"import('./seed.js').then(m=>m.seedIfEmpty())\""
+  }
+}
