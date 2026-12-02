@@ -16,3 +16,11 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 构建产物与运行日志
+dist/
+*.log
+mock-server/data/
+playwright-report/
+test-results/
+e2e-shots/

@@ -1,0 +1,37 @@
+{
+  "name": "edu-equipment-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "区县教育装备教具选型门户：选型比价 / 教室布局 / 采购单，React + Module Federation",
+  "scripts": {
+    "dev:mock": "node mock-server/server.mjs",
+    "dev:shell": "vite --config apps/shell/vite.config.ts",
+    "dev:selection": "vite --config apps/selection/vite.config.ts",
+    "dev:layout": "vite --config apps/layout/vite.config.ts",
+    "dev:purchase": "vite --config apps/purchase/vite.config.ts",
+    "dev": "concurrently -k -n mock,shell,selection,layout,purchase -c gray,magenta,cyan,green,yellow \"npm:dev:mock\" \"npm:dev:shell\" \"npm:dev:selection\" \"npm:dev:layout\" \"npm:dev:purchase\"",
+    "build:selection": "vite build --config apps/selection/vite.config.ts",
+    "build:layout": "vite build --config apps/layout/vite.config.ts",
+    "build:purchase": "vite build --config apps/purchase/vite.config.ts",
+    "build:shell": "vite build --config apps/shell/vite.config.ts",
+    "build": "npm run build:selection && npm run build:layout && npm run build:purchase && npm run build:shell",
+    "serve:mock": "node mock-server/server.mjs",
+    "reset:mock": "node mock-server/server.mjs --reset"
+  },
+  "dependencies": {
+    "@module-federation/runtime": "2.9.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@module-federation/vite": "1.25.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.4.1",
+    "concurrently": "10.1.0",
+    "playwright-core": "^1.58.2",
+    "typescript": "5.6.3",
+    "vite": "6.4.6"
+  }
+}
