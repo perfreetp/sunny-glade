@@ -1,0 +1,3053 @@
+{
+  "id": "transect-template",
+  "version": 1,
+  "title": "野外样带观测记录模板",
+  "groups": [
+    {
+      "id": "basic",
+      "title": "基本信息",
+      "fields": [
+        {
+          "id": "basic.transectId",
+          "type": "text",
+          "label": "样带编号",
+          "required": true,
+          "placeholder": "如 TR-2026-001"
+        },
+        {
+          "id": "basic.establishDate",
+          "type": "date",
+          "label": "样带建立日期",
+          "required": true
+        },
+        {
+          "id": "basic.recordDate",
+          "type": "date",
+          "label": "记录日期",
+          "required": true
+        },
+        {
+          "id": "basic.surveyor",
+          "type": "text",
+          "label": "调查员",
+          "required": true
+        },
+        {
+          "id": "basic.weatherCode",
+          "type": "text",
+          "label": "天气代码(旧)"
+        },
+        {
+          "id": "basic.weather",
+          "type": "select",
+          "label": "天气状况",
+          "options": [
+            {
+              "value": "晴",
+              "label": "晴"
+            },
+            {
+              "value": "多云",
+              "label": "多云"
+            },
+            {
+              "value": "阴",
+              "label": "阴"
+            },
+            {
+              "value": "小雨",
+              "label": "小雨"
+            },
+            {
+              "value": "大雨",
+              "label": "大雨"
+            },
+            {
+              "value": "雪",
+              "label": "雪"
+            }
+          ]
+        },
+        {
+          "id": "basic.temperature",
+          "type": "number",
+          "label": "气温",
+          "unit": "℃",
+          "min": -40,
+          "max": 50
+        },
+        {
+          "id": "basic.windLevel",
+          "type": "number",
+          "label": "风力等级",
+          "min": 0,
+          "max": 12
+        },
+        {
+          "id": "basic.gpsLon",
+          "type": "number",
+          "label": "经度",
+          "unit": "°",
+          "min": -180,
+          "max": 180
+        },
+        {
+          "id": "basic.gpsLat",
+          "type": "number",
+          "label": "纬度",
+          "unit": "°",
+          "min": -90,
+          "max": 90
+        },
+        {
+          "id": "basic.altitude",
+          "type": "number",
+          "label": "海拔",
+          "unit": "m",
+          "min": -100,
+          "max": 6000
+        },
+        {
+          "id": "basic.slope",
+          "type": "number",
+          "label": "坡度",
+          "unit": "°",
+          "min": 0,
+          "max": 90
+        },
+        {
+          "id": "basic.aspect",
+          "type": "select",
+          "label": "坡向",
+          "options": [
+            {
+              "value": "北",
+              "label": "北"
+            },
+            {
+              "value": "东北",
+              "label": "东北"
+            },
+            {
+              "value": "东",
+              "label": "东"
+            },
+            {
+              "value": "东南",
+              "label": "东南"
+            },
+            {
+              "value": "南",
+              "label": "南"
+            },
+            {
+              "value": "西南",
+              "label": "西南"
+            },
+            {
+              "value": "西",
+              "label": "西"
+            },
+            {
+              "value": "西北",
+              "label": "西北"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veg",
+      "title": "植被分层",
+      "fields": [
+        {
+          "id": "veg.type",
+          "type": "select",
+          "label": "植被类型",
+          "required": true,
+          "options": [
+            {
+              "value": "森林",
+              "label": "森林"
+            },
+            {
+              "value": "灌丛",
+              "label": "灌丛"
+            },
+            {
+              "value": "草原",
+              "label": "草原"
+            },
+            {
+              "value": "荒漠",
+              "label": "荒漠"
+            },
+            {
+              "value": "湿地",
+              "label": "湿地"
+            },
+            {
+              "value": "农田",
+              "label": "农田"
+            },
+            {
+              "value": "无植被",
+              "label": "无植被"
+            }
+          ]
+        },
+        {
+          "id": "veg.hasTreeLayer",
+          "type": "boolean",
+          "label": "存在乔木层"
+        },
+        {
+          "id": "veg.treeDbh",
+          "type": "number",
+          "label": "平均胸径",
+          "unit": "cm",
+          "min": 0,
+          "max": 300
+        },
+        {
+          "id": "veg.treeCanopy",
+          "type": "number",
+          "label": "郁闭度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "veg.treeSublayers",
+          "type": "number",
+          "label": "乔木亚层数",
+          "min": 1,
+          "max": 5
+        },
+        {
+          "id": "veg.sublayerDetail",
+          "type": "textarea",
+          "label": "亚层结构明细"
+        },
+        {
+          "id": "veg.shrubCover",
+          "type": "number",
+          "label": "灌木层盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "veg.shrubHeight",
+          "type": "number",
+          "label": "灌木层均高",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "veg.herbCover",
+          "type": "number",
+          "label": "草本层盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "veg.herbHeight",
+          "type": "number",
+          "label": "草本层均高",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "veg.litterDepth",
+          "type": "number",
+          "label": "凋落物厚度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "veg.phenology",
+          "type": "select",
+          "label": "物候期",
+          "options": [
+            {
+              "value": "萌芽期",
+              "label": "萌芽期"
+            },
+            {
+              "value": "展叶期",
+              "label": "展叶期"
+            },
+            {
+              "value": "开花期",
+              "label": "开花期"
+            },
+            {
+              "value": "结果期",
+              "label": "结果期"
+            },
+            {
+              "value": "落叶期",
+              "label": "落叶期"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soil",
+      "title": "土壤调查",
+      "fields": [
+        {
+          "id": "soil.type",
+          "type": "select",
+          "label": "土壤类型",
+          "required": true,
+          "options": [
+            {
+              "value": "棕壤",
+              "label": "棕壤"
+            },
+            {
+              "value": "褐土",
+              "label": "褐土"
+            },
+            {
+              "value": "黑土",
+              "label": "黑土"
+            },
+            {
+              "value": "红壤",
+              "label": "红壤"
+            },
+            {
+              "value": "黄壤",
+              "label": "黄壤"
+            },
+            {
+              "value": "草甸土",
+              "label": "草甸土"
+            },
+            {
+              "value": "盐碱土",
+              "label": "盐碱土"
+            },
+            {
+              "value": "风沙土",
+              "label": "风沙土"
+            }
+          ]
+        },
+        {
+          "id": "soil.texture",
+          "type": "select",
+          "label": "土壤质地",
+          "options": [
+            {
+              "value": "砂土",
+              "label": "砂土"
+            },
+            {
+              "value": "壤土",
+              "label": "壤土"
+            },
+            {
+              "value": "黏土",
+              "label": "黏土"
+            },
+            {
+              "value": "砾质土",
+              "label": "砾质土"
+            }
+          ]
+        },
+        {
+          "id": "soil.ph",
+          "type": "number",
+          "label": "pH 值",
+          "min": 0,
+          "max": 14
+        },
+        {
+          "id": "soil.organicMatter",
+          "type": "number",
+          "label": "有机质含量",
+          "unit": "g/kg",
+          "min": 0
+        },
+        {
+          "id": "soil.moisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "soil.depth",
+          "type": "number",
+          "label": "土层厚度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "soil.salinized",
+          "type": "boolean",
+          "label": "存在盐碱化"
+        },
+        {
+          "id": "soil.salinity",
+          "type": "number",
+          "label": "含盐量",
+          "unit": "g/kg",
+          "min": 0
+        },
+        {
+          "id": "soil.erosion",
+          "type": "select",
+          "label": "侵蚀程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻度",
+              "label": "轻度"
+            },
+            {
+              "value": "中度",
+              "label": "中度"
+            },
+            {
+              "value": "重度",
+              "label": "重度"
+            },
+            {
+              "value": "剧烈",
+              "label": "剧烈"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disturb",
+      "title": "干扰与威胁",
+      "fields": [
+        {
+          "id": "disturb.type",
+          "type": "select",
+          "label": "主要干扰类型",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "放牧",
+              "label": "放牧"
+            },
+            {
+              "value": "采伐",
+              "label": "采伐"
+            },
+            {
+              "value": "旅游",
+              "label": "旅游"
+            },
+            {
+              "value": "火灾",
+              "label": "火灾"
+            },
+            {
+              "value": "病虫害",
+              "label": "病虫害"
+            },
+            {
+              "value": "工程建设",
+              "label": "工程建设"
+            }
+          ]
+        },
+        {
+          "id": "disturb.grazingIntensity",
+          "type": "select",
+          "label": "放牧强度",
+          "options": [
+            {
+              "value": "轻度",
+              "label": "轻度"
+            },
+            {
+              "value": "中度",
+              "label": "中度"
+            },
+            {
+              "value": "重度",
+              "label": "重度"
+            }
+          ]
+        },
+        {
+          "id": "disturb.stockingRate",
+          "type": "number",
+          "label": "载畜量",
+          "unit": "羊单位/hm²",
+          "min": 0
+        },
+        {
+          "id": "disturb.grazingNote",
+          "type": "textarea",
+          "label": "放牧情况备注(旧)"
+        },
+        {
+          "id": "disturb.fireYear",
+          "type": "number",
+          "label": "最近火险年份",
+          "min": 1900,
+          "max": 2100
+        },
+        {
+          "id": "disturb.note",
+          "type": "textarea",
+          "label": "干扰情况说明"
+        }
+      ]
+    },
+    {
+      "id": "q1",
+      "title": "样方 1",
+      "collapsed": false,
+      "fields": [
+        {
+          "id": "q1.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q1.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q1.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q1.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q1.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q1.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q1.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q1.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q1.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q1.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q1.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q1.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q1.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q1.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q1.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q1.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q1.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "title": "样方 2",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q2.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q2.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q2.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q2.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q2.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q2.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q2.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q2.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q2.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q2.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q2.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q2.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q2.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q2.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q2.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q2.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q2.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "title": "样方 3",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q3.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q3.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q3.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q3.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q3.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q3.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q3.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q3.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q3.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q3.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q3.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q3.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q3.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q3.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q3.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q3.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q3.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "title": "样方 4",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q4.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q4.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q4.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q4.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q4.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q4.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q4.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q4.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q4.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q4.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q4.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q4.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q4.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q4.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q4.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q4.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q4.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "title": "样方 5",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q5.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q5.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q5.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q5.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q5.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q5.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q5.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q5.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q5.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q5.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q5.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q5.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q5.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q5.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q5.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q5.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q5.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "title": "样方 6",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q6.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q6.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q6.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q6.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q6.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q6.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q6.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q6.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q6.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q6.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q6.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q6.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q6.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q6.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q6.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q6.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q6.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "title": "样方 7",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q7.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q7.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q7.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q7.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q7.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q7.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q7.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q7.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q7.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q7.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q7.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q7.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q7.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q7.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q7.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q7.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q7.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "title": "样方 8",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q8.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q8.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q8.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q8.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q8.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q8.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q8.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q8.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q8.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q8.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q8.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q8.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q8.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q8.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q8.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q8.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q8.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "title": "样方 9",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q9.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q9.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q9.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q9.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q9.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q9.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q9.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q9.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q9.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q9.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q9.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q9.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q9.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q9.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q9.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q9.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q9.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "title": "样方 10",
+      "collapsed": true,
+      "fields": [
+        {
+          "id": "q10.cover",
+          "type": "number",
+          "label": "总盖度",
+          "unit": "%",
+          "min": 0
+        },
+        {
+          "id": "q10.bareCover",
+          "type": "number",
+          "label": "裸地盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.shrubCover",
+          "type": "number",
+          "label": "灌木盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.herbCover",
+          "type": "number",
+          "label": "草本盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.mossCover",
+          "type": "number",
+          "label": "苔藓盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.litterCover",
+          "type": "number",
+          "label": "凋落物盖度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.rockCover",
+          "type": "number",
+          "label": "岩石裸露率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.speciesCount",
+          "type": "number",
+          "label": "物种数",
+          "unit": "种",
+          "min": 0
+        },
+        {
+          "id": "q10.avgHeight",
+          "type": "number",
+          "label": "平均高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q10.maxHeight",
+          "type": "number",
+          "label": "最大高度",
+          "unit": "cm",
+          "min": 0
+        },
+        {
+          "id": "q10.dominantSpecies",
+          "type": "text",
+          "label": "优势种"
+        },
+        {
+          "id": "q10.companionSpecies",
+          "type": "text",
+          "label": "伴生种"
+        },
+        {
+          "id": "q10.biomass",
+          "type": "number",
+          "label": "地上生物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q10.litterMass",
+          "type": "number",
+          "label": "凋落物量",
+          "unit": "g/m²",
+          "min": 0
+        },
+        {
+          "id": "q10.soilMoisture",
+          "type": "number",
+          "label": "土壤含水率",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.soilTemp",
+          "type": "number",
+          "label": "土壤温度",
+          "unit": "℃",
+          "min": 0
+        },
+        {
+          "id": "q10.lightIntensity",
+          "type": "number",
+          "label": "光照强度",
+          "unit": "klx",
+          "min": 0
+        },
+        {
+          "id": "q10.canopyOpenness",
+          "type": "number",
+          "label": "林冠开度",
+          "unit": "%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "id": "q10.slopePosition",
+          "type": "select",
+          "label": "坡位",
+          "options": [
+            {
+              "value": "坡顶",
+              "label": "坡顶"
+            },
+            {
+              "value": "上坡",
+              "label": "上坡"
+            },
+            {
+              "value": "中坡",
+              "label": "中坡"
+            },
+            {
+              "value": "下坡",
+              "label": "下坡"
+            },
+            {
+              "value": "坡麓",
+              "label": "坡麓"
+            },
+            {
+              "value": "平地",
+              "label": "平地"
+            }
+          ]
+        },
+        {
+          "id": "q10.microtopography",
+          "type": "select",
+          "label": "微地形",
+          "options": [
+            {
+              "value": "平坦",
+              "label": "平坦"
+            },
+            {
+              "value": "凸起",
+              "label": "凸起"
+            },
+            {
+              "value": "凹陷",
+              "label": "凹陷"
+            },
+            {
+              "value": "沟槽",
+              "label": "沟槽"
+            },
+            {
+              "value": "丘状",
+              "label": "丘状"
+            }
+          ]
+        },
+        {
+          "id": "q10.grazingTrace",
+          "type": "boolean",
+          "label": "有放牧痕迹"
+        },
+        {
+          "id": "q10.trampling",
+          "type": "select",
+          "label": "践踏程度",
+          "options": [
+            {
+              "value": "无",
+              "label": "无"
+            },
+            {
+              "value": "轻",
+              "label": "轻"
+            },
+            {
+              "value": "中",
+              "label": "中"
+            },
+            {
+              "value": "重",
+              "label": "重"
+            }
+          ]
+        },
+        {
+          "id": "q10.photoNo",
+          "type": "text",
+          "label": "照片编号"
+        },
+        {
+          "id": "q10.remark",
+          "type": "textarea",
+          "label": "备注"
+        }
+      ]
+    },
+    {
+      "id": "species",
+      "title": "物种清单",
+      "fields": [
+        {
+          "id": "species.list",
+          "type": "species-list",
+          "label": "物种记录"
+        },
+        {
+          "id": "species.totalCount",
+          "type": "number",
+          "label": "清单物种总数",
+          "min": 0
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "target": "veg.hasTreeLayer",
+      "when": [
+        {
+          "field": "veg.type",
+          "op": "in",
+          "value": [
+            "森林",
+            "灌丛"
+          ]
+        }
+      ]
+    },
+    {
+      "target": "veg.treeDbh",
+      "when": [
+        {
+          "field": "veg.hasTreeLayer",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "target": "veg.treeCanopy",
+      "when": [
+        {
+          "field": "veg.hasTreeLayer",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "target": "veg.treeSublayers",
+      "when": [
+        {
+          "field": "veg.hasTreeLayer",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "target": "veg.sublayerDetail",
+      "when": [
+        {
+          "field": "veg.treeSublayers",
+          "op": "gt",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "target": "species.list",
+      "when": [
+        {
+          "field": "veg.type",
+          "op": "neq",
+          "value": "无植被"
+        }
+      ]
+    },
+    {
+      "target": "species.totalCount",
+      "when": [
+        {
+          "field": "veg.type",
+          "op": "neq",
+          "value": "无植被"
+        }
+      ]
+    },
+    {
+      "target": "veg.shrubCover",
+      "when": [
+        {
+          "field": "veg.type",
+          "op": "neq",
+          "value": "无植被"
+        }
+      ]
+    },
+    {
+      "target": "veg.herbCover",
+      "when": [
+        {
+          "field": "veg.type",
+          "op": "neq",
+          "value": "无植被"
+        }
+      ]
+    },
+    {
+      "target": "soil.salinity",
+      "when": [
+        {
+          "field": "soil.salinized",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    {
+      "target": "disturb.grazingIntensity",
+      "when": [
+        {
+          "field": "disturb.type",
+          "op": "eq",
+          "value": "放牧"
+        }
+      ]
+    },
+    {
+      "target": "disturb.stockingRate",
+      "when": [
+        {
+          "field": "disturb.grazingIntensity",
+          "op": "eq",
+          "value": "重度"
+        }
+      ]
+    },
+    {
+      "target": "disturb.grazingNote",
+      "when": [
+        {
+          "field": "disturb.type",
+          "op": "eq",
+          "value": "放牧"
+        }
+      ]
+    },
+    {
+      "target": "disturb.fireYear",
+      "when": [
+        {
+          "field": "disturb.type",
+          "op": "eq",
+          "value": "火灾"
+        }
+      ]
+    }
+  ],
+  "validations": [
+    {
+      "id": "cover-sum",
+      "fields": [
+        "q1.cover",
+        "q1.bareCover"
+      ],
+      "message": "样方1 总盖度 + 裸地盖度 不能超过 100%",
+      "expr": "isEmpty(q1_cover) || isEmpty(q1_bareCover) || q1_cover + q1_bareCover <= 100"
+    },
+    {
+      "id": "date-order",
+      "fields": [
+        "basic.recordDate",
+        "basic.establishDate"
+      ],
+      "message": "记录日期不能早于样带建立日期",
+      "expr": "isEmpty(basic_recordDate) || isEmpty(basic_establishDate) || basic_recordDate >= basic_establishDate"
+    },
+    {
+      "id": "canopy-range",
+      "fields": [
+        "veg.treeCanopy"
+      ],
+      "message": "郁闭度须在 0–100 之间",
+      "expr": "isEmpty(veg_treeCanopy) || (veg_treeCanopy >= 0 && veg_treeCanopy <= 100)"
+    },
+    {
+      "id": "herb-shrub-sum",
+      "fields": [
+        "veg.shrubCover",
+        "veg.herbCover"
+      ],
+      "message": "灌木层盖度 + 草本层盖度 不能超过 100%",
+      "expr": "isEmpty(veg_shrubCover) || isEmpty(veg_herbCover) || veg_shrubCover + veg_herbCover <= 100"
+    }
+  ]
+}

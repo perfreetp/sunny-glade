@@ -1,0 +1,73 @@
+{
+  "templateId": "transect-template",
+  "templateVersion": 1,
+  "savedAt": "2026-11-20T08:30:00.000Z",
+  "activeGroup": "veg",
+  "collapsedGroups": [
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8",
+    "q9",
+    "q10"
+  ],
+  "focus": {
+    "fieldId": "veg.treeCanopy",
+    "selectionStart": 2,
+    "selectionEnd": 2
+  },
+  "scrollY": 640,
+  "values": {
+    "basic.transectId": "TR-2026-041",
+    "basic.establishDate": "2026-05-01",
+    "basic.recordDate": "2026-11-19",
+    "basic.surveyor": "王磊",
+    "basic.weatherCode": "W-03(旧代码)",
+    "basic.weather": "多云",
+    "basic.temperature": 12,
+    "basic.gpsLon": 101.23,
+    "basic.gpsLat": 25.61,
+    "basic.altitude": 2450,
+    "veg.type": "森林",
+    "veg.hasTreeLayer": true,
+    "veg.treeDbh": 18.5,
+    "veg.treeCanopy": 65,
+    "veg.treeSublayers": 2,
+    "veg.sublayerDetail": "上层云南松,下层栎类",
+    "veg.shrubCover": 30,
+    "veg.herbCover": 45,
+    "soil.type": "棕壤",
+    "soil.ph": 6.2,
+    "disturb.type": "放牧",
+    "disturb.grazingIntensity": "重度",
+    "disturb.stockingRate": 4.5,
+    "disturb.grazingNote": "沟谷附近有牛群活动(旧字段)",
+    "q1.cover": 75,
+    "q1.bareCover": 20,
+    "q1.dominantSpecies": "云南松",
+    "species.list": [
+      {
+        "name": "云南松",
+        "cover": 40,
+        "abundance": "多",
+        "height": 1200
+      },
+      {
+        "name": "高山栎",
+        "cover": 20,
+        "abundance": "中",
+        "height": 800
+      },
+      {
+        "name": "野青茅",
+        "cover": 10,
+        "abundance": "少",
+        "height": 60
+      }
+    ],
+    "species.totalCount": 3
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "templateId": "transect-template",
+  "templateVersion": 1,
+  "savedAt": "2026-11-25T14:05:00.000Z",
+  "activeGroup": "q1",
+  "collapsedGroups": [
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8",
+    "q9",
+    "q10"
+  ],
+  "focus": {
+    "fieldId": "q1.cover",
+    "selectionStart": 1,
+    "selectionEnd": 1
+  },
+  "scrollY": 1200,
+  "values": {
+    "basic.transectId": "TR-2026-052",
+    "basic.establishDate": "2026-06-10",
+    "basic.recordDate": "2026-06-05",
+    "basic.surveyor": "李雪",
+    "veg.type": "草原",
+    "veg.herbCover": 80,
+    "soil.type": "黑土",
+    "q1.cover": 88,
+    "q1.bareCover": 25,
+    "q1.speciesCount": 14,
+    "species.list": [
+      {
+        "name": "物种1号",
+        "cover": 9.7,
+        "abundance": "多",
+        "height": 20
+      },
+      {
+        "name": "物种2号",
+        "cover": 1.6,
+        "abundance": "中",
+        "height": 21
+      },
+      {
+        "name": "物种3号",
+        "cover": 6.1,
+        "abundance": "少",
+        "height": 22
+      },
+      {
+        "name": "物种4号",
+        "cover": 9.9,
+        "abundance": "多",
+        "height": 23
+      },
+      {
+        "name": "物种5号",
+        "cover": 21.7,
+        "abundance": "中",
+        "height": 24
+      },
+      {
+        "name": "物种6号",
+        "cover": 10.9,
+        "abundance": "少",
+        "height": 25
+      },
+      {
+        "name": "物种7号",
+        "cover": 21.7,
+        "abundance": "多",
+        "height": 26
+      },
+      {
+        "name": "物种8号",
+        "cover": 25.9,
+        "abundance": "中",
+        "height": 27
+      },
+      {
+        "name": "物种9号",
+        "cover": 28.9,
+        "abundance": "少",
+        "height": 28
+      },
+      {
+        "name": "物种10号",
+        "cover": 21.6,
+        "abundance": "多",
+        "height": 29
+      },
+      {
+        "name": "物种11号",
+        "cover": 2,
+        "abundance": "中",
+        "height": 30
+      },
+      {
+        "name": "物种12号",
+        "cover": 16.1,
+        "abundance": "少",
+        "height": 31
+      },
+      {
+        "name": "物种13号",
+        "cover": 27,
+        "abundance": "多",
+        "height": 32
+      },
+      {
+        "name": "物种14号",
+        "cover": 10.7,
+        "abundance": "中",
+        "height": 33
+      },
+      {
+        "name": "物种15号",
+        "cover": 2.2,
+        "abundance": "少",
+        "height": 34
+      },
+      {
+        "name": "物种16号",
+        "cover": 5.3,
+        "abundance": "多",
+        "height": 35
+      },
+      {
+        "name": "物种17号",
+        "cover": 21.1,
+        "abundance": "中",
+        "height": 36
+      },
+      {
+        "name": "物种18号",
+        "cover": 12,
+        "abundance": "少",
+        "height": 37
+      },
+      {
+        "name": "物种19号",
+        "cover": 9,
+        "abundance": "多",
+        "height": 38
+      },
+      {
+        "name": "物种20号",
+        "cover": 22.8,
+        "abundance": "中",
+        "height": 39
+      },
+      {
+        "name": "物种21号",
+        "cover": 4.1,
+        "abundance": "少",
+        "height": 40
+      },
+      {
+        "name": "物种22号",
+        "cover": 24.1,
+        "abundance": "多",
+        "height": 41
+      },
+      {
+        "name": "物种23号",
+        "cover": 27.4,
+        "abundance": "中",
+        "height": 42
+      },
+      {
+        "name": "物种24号",
+        "cover": 20.6,
+        "abundance": "少",
+        "height": 43
+      },
+      {
+        "name": "物种25号",
+        "cover": 6.8,
+        "abundance": "多",
+        "height": 44
+      },
+      {
+        "name": "物种26号",
+        "cover": 23.9,
+        "abundance": "中",
+        "height": 45
+      },
+      {
+        "name": "物种27号",
+        "cover": 11.1,
+        "abundance": "少",
+        "height": 46
+      },
+      {
+        "name": "物种28号",
+        "cover": 20,
+        "abundance": "多",
+        "height": 47
+      },
+      {
+        "name": "物种29号",
+        "cover": 7.8,
+        "abundance": "中",
+        "height": 48
+      },
+      {
+        "name": "物种30号",
+        "cover": 12.4,
+        "abundance": "少",
+        "height": 49
+      },
+      {
+        "name": "物种31号",
+        "cover": 26.8,
+        "abundance": "多",
+        "height": 50
+      },
+      {
+        "name": "物种32号",
+        "cover": 20.1,
+        "abundance": "中",
+        "height": 51
+      },
+      {
+        "name": "物种33号",
+        "cover": 29.2,
+        "abundance": "少",
+        "height": 52
+      },
+      {
+        "name": "物种34号",
+        "cover": 1.5,
+        "abundance": "多",
+        "height": 53
+      },
+      {
+        "name": "物种35号",
+        "cover": 30,
+        "abundance": "中",
+        "height": 54
+      },
+      {
+        "name": "物种36号",
+        "cover": 20.8,
+        "abundance": "少",
+        "height": 55
+      },
+      {
+        "name": "物种37号",
+        "cover": 25.9,
+        "abundance": "多",
+        "height": 56
+      },
+      {
+        "name": "物种38号",
+        "cover": 18.3,
+        "abundance": "中",
+        "height": 57
+      },
+      {
+        "name": "物种39号",
+        "cover": 5.7,
+        "abundance": "少",
+        "height": 58
+      },
+      {
+        "name": "物种40号",
+        "cover": 19.8,
+        "abundance": "多",
+        "height": 59
+      },
+      {
+        "name": "物种41号",
+        "cover": 21.8,
+        "abundance": "中",
+        "height": 20
+      },
+      {
+        "name": "物种42号",
+        "cover": 7.2,
+        "abundance": "少",
+        "height": 21
+      },
+      {
+        "name": "物种43号",
+        "cover": 3.5,
+        "abundance": "多",
+        "height": 22
+      },
+      {
+        "name": "物种44号",
+        "cover": 23.1,
+        "abundance": "中",
+        "height": 23
+      },
+      {
+        "name": "物种45号",
+        "cover": 27.8,
+        "abundance": "少",
+        "height": 24
+      },
+      {
+        "name": "物种46号",
+        "cover": 1.2,
+        "abundance": "多",
+        "height": 25
+      },
+      {
+        "name": "物种47号",
+        "cover": 18.2,
+        "abundance": "中",
+        "height": 26
+      },
+      {
+        "name": "物种48号",
+        "cover": 8.3,
+        "abundance": "少",
+        "height": 27
+      },
+      {
+        "name": "物种49号",
+        "cover": 10.9,
+        "abundance": "多",
+        "height": 28
+      },
+      {
+        "name": "物种50号",
+        "cover": 19.6,
+        "abundance": "中",
+        "height": 29
+      },
+      {
+        "name": "物种51号",
+        "cover": 2.9,
+        "abundance": "少",
+        "height": 30
+      },
+      {
+        "name": "物种52号",
+        "cover": 20.9,
+        "abundance": "多",
+        "height": 31
+      },
+      {
+        "name": "物种53号",
+        "cover": 10.2,
+        "abundance": "中",
+        "height": 32
+      },
+      {
+        "name": "物种54号",
+        "cover": 29.7,
+        "abundance": "少",
+        "height": 33
+      },
+      {
+        "name": "物种55号",
+        "cover": 11.4,
+        "abundance": "多",
+        "height": 34
+      },
+      {
+        "name": "物种56号",
+        "cover": 9.9,
+        "abundance": "中",
+        "height": 35
+      },
+      {
+        "name": "物种57号",
+        "cover": 1.5,
+        "abundance": "少",
+        "height": 36
+      },
+      {
+        "name": "物种58号",
+        "cover": 0.4,
+        "abundance": "多",
+        "height": 37
+      },
+      {
+        "name": "物种59号",
+        "cover": 29.8,
+        "abundance": "中",
+        "height": 38
+      },
+      {
+        "name": "物种60号",
+        "cover": 0.2,
+        "abundance": "少",
+        "height": 39
+      }
+    ],
+    "species.totalCount": 60
+  }
+}
