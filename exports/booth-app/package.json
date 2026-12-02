@@ -1,0 +1,13 @@
+{
+  "name": "booth-application-page",
+  "version": "1.0.0",
+  "private": true,
+  "description": "同人展摊位申请页（由低代码搭建器导出，零外部依赖）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

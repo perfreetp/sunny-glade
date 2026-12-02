@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>同人展摊位申请页</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="form-page">
+      <header class="page-head">
+        <div class="page-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
+          同人展摊位申请
+        </div>
+        <h1>同人展摊位申请页</h1>
+        <p>请如实填写以下摊位信息，带 <em>*</em> 为必填项；提交后数据保存在主办方本地服务。</p>
+      </header>
+      <form id="apply-form" novalidate>
+        <div class="form-body" id="form-root"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn">提交申请</button>
+          <button type="button" class="btn" id="reset-btn">重置</button>
+          <span class="form-status" id="submission-count"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="result-panel" id="result-panel" aria-live="polite">
+      <div class="result-ok"><span class="ok-ico" id="result-ok-ico"></span><span>提交结果</span></div>
+      <p class="result-sub" id="result-sub"></p>
+      <pre class="result-json" id="result-json"></pre>
+      <div class="result-warn" id="result-warn"></div>
+    </section>
+
+    <p class="footer-note">本页面由低代码搭建器导出 · 数据仅存储于运行服务的本地机器 · 不依赖外部服务</p>
+  </main>
+
+  <script id="page-schema" type="application/json">{
+  "version": 1,
+  "name": "同人展摊位申请页",
+  "updatedAt": "2026-12-02T18:05:28.346Z",
+  "nodes": [
+    {
+      "id": "n_mx6fs2oq_1_9qx2f",
+      "type": "text",
+      "title": "摊位名",
+      "placeholder": "例如：星屑工坊",
+      "required": true,
+      "width": 50,
+      "bind": "boothName",
+      "x": 24,
+      "y": 24
+    },
+    {
+      "id": "n_mx6fs2oq_2_akin2",
+      "type": "text",
+      "title": "社团名",
+      "placeholder": "例如：幻创同人社",
+      "required": true,
+      "width": 50,
+      "bind": "clubName",
+      "x": 480,
+      "y": 24
+    },
+    {
+      "id": "n_mx6fs2oq_3_1nids",
+      "type": "select",
+      "title": "意向分区",
+      "placeholder": "请选择分区",
+      "required": true,
+      "width": 50,
+      "bind": "zone",
+      "options": [
+        "A区 · 原创同人",
+        "B区 · 周边杂货",
+        "C区 · 游戏互动",
+        "D区 · 餐饮手作"
+      ],
+      "x": 24,
+      "y": 144
+    },
+    {
+      "id": "n_mx6fs2oq_4_vf6bg",
+      "type": "radio",
+      "title": "期望尺寸",
+      "placeholder": "",
+      "required": true,
+      "width": 50,
+      "bind": "expectedSize",
+      "options": [
+        "1×1 标准位",
+        "2×1 双连位",
+        "2×2 转角位",
+        "3×3 特装位"
+      ],
+      "x": 480,
+      "y": 144
+    },
+    {
+      "id": "n_mx6fs2oq_7_z0j6s",
+      "type": "columns",
+      "title": "图片与须知分栏",
+      "placeholder": "",
+      "required": false,
+      "width": 100,
+      "bind": "",
+      "x": 24,
+      "y": 296,
+      "children": [
+        {
+          "id": "n_mx6fs2oq_5_1hu0i",
+          "type": "image",
+          "title": "摊位效果图",
+          "placeholder": "",
+          "required": false,
+          "width": 100,
+          "bind": "boothImage",
+          "x": 24,
+          "y": 24
+        },
+        {
+          "id": "n_mx6fs2oq_6_vj1sd",
+          "type": "note",
+          "title": "参展须知",
+          "placeholder": "",
+          "required": false,
+          "width": 100,
+          "bind": "",
+          "note": "1. 请确保摊位信息真实有效，审核通过后将通过邮件通知；\n2. 图片支持 JPG / PNG，建议尺寸 1200×900 以内；\n3. 分栏内的控件按宽度比例自动排列，可在右侧属性面板调整比例。",
+          "x": 24,
+          "y": 24
+        }
+      ]
+    },
+    {
+      "id": "n_mx6fs2oq_8_tk2nm",
+      "type": "date",
+      "title": "布展日期",
+      "placeholder": "",
+      "required": true,
+      "width": 50,
+      "bind": "buildDate",
+      "x": 24,
+      "y": 544
+    },
+    {
+      "id": "n_mx6fs2oq_9_mk5vb",
+      "type": "text",
+      "title": "联系人电话",
+      "placeholder": "用于审核与现场联络",
+      "required": true,
+      "width": 50,
+      "bind": "contactPhone",
+      "x": 480,
+      "y": 544
+    },
+    {
+      "id": "n_mx6fs2oq_10_frix3",
+      "type": "note",
+      "title": "提交说明",
+      "placeholder": "",
+      "required": false,
+      "width": 100,
+      "bind": "",
+      "note": "提交后数据保存在主办方本地服务中，运营组可在导出的页面服务 data/submissions.json 查看全部报名记录。",
+      "x": 24,
+      "y": 664
+    }
+  ]
+}</script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('result-ok-ico').innerHTML =
+      '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "booth-page-builder",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "同人展摊位申请页低代码搭建器 (SvelteKit)",
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "start": "node build/index.js"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^6.0.6",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "playwright-core": "^1.58.0",
+    "svelte": "^5.60.0",
+    "vite": "^8.4.1"
+  }
+}

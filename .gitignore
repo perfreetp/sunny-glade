@@ -16,3 +16,13 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# SvelteKit / 构建产物
+build/
+.svelte-kit/
+
+# 导出包运行后产生的本地提交数据（源码文件保留）
+exports/booth-app/data/
+
+# E2E 截图
+scripts/e2e-shots/
