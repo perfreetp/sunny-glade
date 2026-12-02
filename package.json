@@ -1,0 +1,28 @@
+{
+  "name": "eco-field-offline-survey",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "生态调查队野外方法流程离线采集系统（React + Workbox + IndexedDB）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "server": "node server/mock-server.mjs",
+    "start": "node server/mock-server.mjs",
+    "dev:all": "node scripts/start-all.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "test:api": "node server/smoke-test.mjs",
+    "e2e": "node scripts/e2e-check.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "workbox-window": "7.3.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.43.1",
+    "vite": "5.4.11",
+    "vite-plugin-pwa": "0.21.2"
+  }
+}

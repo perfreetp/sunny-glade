@@ -16,3 +16,13 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 构建产物（可由 npm run build 重新生成）
+dist/
+
+# 模拟服务运行时数据（db.json / 上传分块 / 合并照片），首次启动自动播种
+server/data/
+
+# E2E 临时截图与配置
+.e2e-shots/
+*.local
